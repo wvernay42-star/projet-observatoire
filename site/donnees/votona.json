@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T05:00:58+00:00",
+ "generated_at": "2026-11-29T05:00:32+00:00",
  "scope": "Sur les déclarations vérifiées, pas sur l'ensemble des propos tenus.",
  "candidats": {
   "bardella": {
@@ -238,12 +238,12 @@
    "last_review": "2024-09-18"
   },
   "villepin": {
-   "n": 1,
+   "n": 2,
    "url": "https://observatoire.votona.fr/candidats/villepin/",
    "sources": [
     "TF1 Info – Les Vérificateurs"
    ],
-   "last_review": "2026-11-24"
+   "last_review": "2026-11-27"
   }
  },
  "sujets": {
@@ -252,7 +252,7 @@
    "url": "https://observatoire.votona.fr/sujets/economie/"
   },
   "social": {
-   "n": 62,
+   "n": 63,
    "url": "https://observatoire.votona.fr/sujets/social/"
   },
   "securite": {

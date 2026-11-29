@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0"><channel><title>Votona Observatoire - dernières vérifications</title><link>https://observatoire.votona.fr/</link>
 <description>Les dernières déclarations politiques vérifiées par les rédactions françaises de fact-checking, avec le verdict d'origine.</description>
-<language>fr</language><lastBuildDate>Sat, 28 Nov 2026 05:00:58 +0000</lastBuildDate>
+<language>fr</language><lastBuildDate>Sun, 29 Nov 2026 05:00:32 +0000</lastBuildDate>
+<item><title>Christophe Béchu : « David Lisnard est un des maires qui dépense le plus d'argent public par habitant en dépenses de fonctionnaires dans sa ville »</title>
+<link>https://www.tf1info.fr/politique/elections/presidentielle/verif-dirigee-par-david-lisnard-la-ville-de-cannes-est-elle-l-une-de-celles-qui-depensent-le-plus-pour-leur-personnel-municipal-2478602.html</link><guid isPermaLink="false">c_67894d2fe7436783</guid><pubDate>Fri, 27 Nov 2026 12:00:00 +0000</pubDate>
+<description>« Plutôt vrai » selon TF1 Info – Les Vérificateurs</description></item>
+<item><title>Dominique de Villepin : « Près d'un Français sur deux part à la retraite avant l'âge légal »</title>
+<link>https://www.tf1info.fr/politique/elections/presidentielle/verif-pres-d-un-francais-sur-deux-part-il-a-la-retraite-avant-l-age-legal-2478588.html</link><guid isPermaLink="false">c_8273ccd37353daa5</guid><pubDate>Fri, 27 Nov 2026 12:00:00 +0000</pubDate>
+<description>« Plutôt vrai » selon TF1 Info – Les Vérificateurs</description></item>
 <item><title>Manon Aubry : « Entre 2014 et 2024, les violences sexistes et sexuelles ont augmenté de 94 % en Europe. »</title>
 <link>https://www.tf1info.fr/societe/verif-en-dix-ans-les-violences-sexuelles-et-sexistes-ont-elles-presque-double-en-europe-2478150.html</link><guid isPermaLink="false">c_3027bdab41a5ca97</guid><pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate>
 <description>« En partie vrai » selon TF1 Info – Les Vérificateurs</description></item>
@@ -146,10 +152,4 @@
 <item><title>Marine Tondelier : « Le pacte Dutreil, qui facilite la transmission des entreprises familiales, est "détourné" à des fins d'optimisation fiscale »</title>
 <link>https://www.franceinfo.fr/vrai-ou-fake/vrai-ou-faux-marine-tondelier-a-t-elle-raison-de-dire-qu-une-loi-sur-la-transmission-d-entreprises-familiales-est-detournee-pour-servir-d-optimisation-fiscale_8166221.html</link><guid isPermaLink="false">c_724c0fdac8dce407</guid><pubDate>Wed, 02 Sep 2026 12:00:00 +0000</pubDate>
 <description>« Plutôt Vrai » selon franceinfo Vrai ou Fake</description></item>
-<item><title>Jordan Bardella : « 50.000 des 500.000 personnes entrées légalement en France chaque année ont un contrat de travail »</title>
-<link>https://www.tf1info.fr/politique/verif-seuls-10-des-immigres-entrent-ils-legalement-en-france-avec-du-travail-comme-le-dit-jordan-bardella-2461437.html</link><guid isPermaLink="false">c_7b311013d8063320</guid><pubDate>Tue, 01 Sep 2026 12:00:00 +0000</pubDate>
-<description>« Plutôt faux » selon TF1 Info – Les Vérificateurs</description></item>
-<item><title>François Hollande : « À l'époque où la retraite à 60 ans a été instaurée, l'espérance de vie était en France de seulement 70 ans ? »</title>
-<link>https://www.tf1info.fr/politique/verif-a-l-epoque-ou-la-retraite-a-60-ans-a-ete-instauree-l-esperance-de-vie-etait-elle-en-france-de-seulement-70-ans-2461643.html</link><guid isPermaLink="false">c_eee14ba775b6b771</guid><pubDate>Tue, 01 Sep 2026 12:00:00 +0000</pubDate>
-<description>« En partie vrai » selon TF1 Info – Les Vérificateurs</description></item>
 </channel></rss>

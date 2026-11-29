@@ -1,5 +1,82 @@
 [
  {
+  "id": "c_67894d2fe7436783",
+  "person": {
+   "id": "Q544725",
+   "name": "Christophe Béchu",
+   "votona_id": null
+  },
+  "party": {
+   "id": null,
+   "name": null,
+   "short_name": null,
+   "status": "none",
+   "name_at_date": null,
+   "short_name_at_date": null
+  },
+  "claim_text": "David Lisnard est un des maires qui dépense le plus d'argent public par habitant en dépenses de fonctionnaires dans sa ville",
+  "claim_date": "2026-11-26",
+  "date_precision": "day",
+  "date_is_fallback": false,
+  "country": "FR",
+  "attribution_status": "auto_sure",
+  "theme": null,
+  "votona_topics": [],
+  "verdict": "mostly_true",
+  "reviews": [
+   {
+    "source_id": "tf1info_verificateurs",
+    "source_name": "TF1 Info – Les Vérificateurs",
+    "url": "https://www.tf1info.fr/politique/elections/presidentielle/verif-dirigee-par-david-lisnard-la-ville-de-cannes-est-elle-l-une-de-celles-qui-depensent-le-plus-pour-leur-personnel-municipal-2478602.html",
+    "title": "VÉRIF' - La ville de Cannes, dirigée par David Lisnard, est-elle l'une de celles qui dépensent le plus pour leur personnel municipal ?",
+    "rating_original": "Plutôt vrai",
+    "rating_normalized": "mostly_true",
+    "review_date": "2026-11-27"
+   }
+  ]
+ },
+ {
+  "id": "c_8273ccd37353daa5",
+  "person": {
+   "id": "Q131660",
+   "name": "Dominique de Villepin",
+   "votona_id": "villepin"
+  },
+  "party": {
+   "id": "Q135035384",
+   "name": "La France humaniste",
+   "short_name": "LFH",
+   "status": "ok",
+   "name_at_date": "La France humaniste",
+   "short_name_at_date": "LFH"
+  },
+  "claim_text": "Près d'un Français sur deux part à la retraite avant l'âge légal",
+  "claim_date": "2026-11-25",
+  "date_precision": "day",
+  "date_is_fallback": false,
+  "country": "FR",
+  "attribution_status": "auto_sure",
+  "theme": "Protection sociale",
+  "votona_topics": [
+   {
+    "slug": "abaisser-lage-legal-de-depart-a-la-retraite",
+    "label": "Abaisser l'âge légal de départ à la retraite"
+   }
+  ],
+  "verdict": "mostly_true",
+  "reviews": [
+   {
+    "source_id": "tf1info_verificateurs",
+    "source_name": "TF1 Info – Les Vérificateurs",
+    "url": "https://www.tf1info.fr/politique/elections/presidentielle/verif-pres-d-un-francais-sur-deux-part-il-a-la-retraite-avant-l-age-legal-2478588.html",
+    "title": "VÉRIF' - Près d'un Français sur deux part-il à la retraite avant l'âge légal ?",
+    "rating_original": "Plutôt vrai",
+    "rating_normalized": "mostly_true",
+    "review_date": "2026-11-27"
+   }
+  ]
+ },
+ {
   "id": "c_3027bdab41a5ca97",
   "person": {
    "id": "Q59601214",

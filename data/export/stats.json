@@ -795,17 +795,17 @@
    "last_review_date": "2024-09-02"
   },
   "Q131660": {
-   "n_claims": 1,
+   "n_claims": 2,
    "verdicts": {
     "true": 1,
-    "mostly_true": 0,
+    "mostly_true": 1,
     "half_true": 0,
     "mostly_false": 0,
     "false": 0,
     "unrated": 0
    },
    "n_sources": 1,
-   "last_review_date": "2026-11-24"
+   "last_review_date": "2026-11-27"
   },
   "Q1360173": {
    "n_claims": 1,
@@ -2524,17 +2524,17 @@
    "last_review_date": "2023-03-14"
   },
   "Q544725": {
-   "n_claims": 4,
+   "n_claims": 5,
    "verdicts": {
     "true": 1,
-    "mostly_true": 3,
+    "mostly_true": 4,
     "half_true": 0,
     "mostly_false": 0,
     "false": 0,
     "unrated": 0
    },
    "n_sources": 2,
-   "last_review_date": "2024-03-18"
+   "last_review_date": "2026-11-27"
   },
   "Q556149": {
    "n_claims": 6,
@@ -3176,17 +3176,17 @@
    "last_review_date": "2025-07-11"
   },
   "Q135035384": {
-   "n_claims": 1,
+   "n_claims": 2,
    "verdicts": {
     "true": 1,
-    "mostly_true": 0,
+    "mostly_true": 1,
     "half_true": 0,
     "mostly_false": 0,
     "false": 0,
     "unrated": 0
    },
    "n_sources": 1,
-   "last_review_date": "2026-11-24"
+   "last_review_date": "2026-11-27"
   },
   "Q1469596": {
    "n_claims": 1,
@@ -3529,17 +3529,17 @@
  },
  "country": {
   "FR": {
-   "n_claims": 803,
+   "n_claims": 805,
    "verdicts": {
     "true": 135,
-    "mostly_true": 129,
+    "mostly_true": 131,
     "half_true": 131,
     "mostly_false": 176,
     "false": 206,
     "unrated": 26
    },
    "n_sources": 6,
-   "last_review_date": "2026-11-25"
+   "last_review_date": "2026-11-27"
   }
  },
  "month": {
@@ -4753,17 +4753,17 @@
    "last_review_date": "2026-10-31"
   },
   "2026-11": {
-   "n_claims": 22,
+   "n_claims": 24,
    "verdicts": {
     "true": 4,
-    "mostly_true": 3,
+    "mostly_true": 5,
     "half_true": 6,
     "mostly_false": 7,
     "false": 1,
     "unrated": 1
    },
    "n_sources": 4,
-   "last_review_date": "2026-11-25"
+   "last_review_date": "2026-11-27"
   }
  }
 }

@@ -1,1 +1,23 @@
-[]
+[
+ {
+  "claim_id": "c_67894d2fe7436783",
+  "claim_text": "David Lisnard est un des maires qui dépense le plus d'argent public par habitant en dépenses de fonctionnaires dans sa ville",
+  "claim_date": "2026-11-26",
+  "reviews": [
+   {
+    "url": "https://www.tf1info.fr/politique/elections/presidentielle/verif-dirigee-par-david-lisnard-la-ville-de-cannes-est-elle-l-une-de-celles-qui-depensent-le-plus-pour-leur-personnel-municipal-2478602.html",
+    "source_id": "tf1info_verificateurs",
+    "claimant": "Christophe Béchu",
+    "rating_original": "Plutôt vrai",
+    "rating_normalized": "mostly_true",
+    "review_date": "2026-11-27"
+   }
+  ],
+  "person": {
+   "id": "Q544725",
+   "name": "Christophe Béchu"
+  },
+  "status": "none",
+  "candidates": []
+ }
+]
