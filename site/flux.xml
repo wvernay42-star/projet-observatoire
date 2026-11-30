@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0"><channel><title>Votona Observatoire - dernières vérifications</title><link>https://observatoire.votona.fr/</link>
 <description>Les dernières déclarations politiques vérifiées par les rédactions françaises de fact-checking, avec le verdict d'origine.</description>
-<language>fr</language><lastBuildDate>Sun, 29 Nov 2026 05:00:32 +0000</lastBuildDate>
+<language>fr</language><lastBuildDate>Mon, 30 Nov 2026 05:01:02 +0000</lastBuildDate>
 <item><title>Christophe Béchu : « David Lisnard est un des maires qui dépense le plus d'argent public par habitant en dépenses de fonctionnaires dans sa ville »</title>
 <link>https://www.tf1info.fr/politique/elections/presidentielle/verif-dirigee-par-david-lisnard-la-ville-de-cannes-est-elle-l-une-de-celles-qui-depensent-le-plus-pour-leur-personnel-municipal-2478602.html</link><guid isPermaLink="false">c_67894d2fe7436783</guid><pubDate>Fri, 27 Nov 2026 12:00:00 +0000</pubDate>
 <description>« Plutôt vrai » selon TF1 Info – Les Vérificateurs</description></item>
 <item><title>Dominique de Villepin : « Près d'un Français sur deux part à la retraite avant l'âge légal »</title>
 <link>https://www.tf1info.fr/politique/elections/presidentielle/verif-pres-d-un-francais-sur-deux-part-il-a-la-retraite-avant-l-age-legal-2478588.html</link><guid isPermaLink="false">c_8273ccd37353daa5</guid><pubDate>Fri, 27 Nov 2026 12:00:00 +0000</pubDate>
+<description>« Plutôt vrai » selon TF1 Info – Les Vérificateurs</description></item>
+<item><title>Olivier Galzi : « Les maires sont victimes de "250 agressions physiques" chaque année en France »</title>
+<link>https://www.tf1info.fr/societe/verif-les-maires-sont-ils-victimes-de-250-agressions-physiques-chaque-annee-en-france-2478397.html</link><guid isPermaLink="false">c_7d07a705a49a00b5</guid><pubDate>Thu, 26 Nov 2026 12:00:00 +0000</pubDate>
 <description>« Plutôt vrai » selon TF1 Info – Les Vérificateurs</description></item>
 <item><title>Manon Aubry : « Entre 2014 et 2024, les violences sexistes et sexuelles ont augmenté de 94 % en Europe. »</title>
 <link>https://www.tf1info.fr/societe/verif-en-dix-ans-les-violences-sexuelles-et-sexistes-ont-elles-presque-double-en-europe-2478150.html</link><guid isPermaLink="false">c_3027bdab41a5ca97</guid><pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate>
@@ -149,7 +152,4 @@
 <item><title>Édouard Geffray : « La réforme du concours des enseignants a permis de "recruter quasiment à plein" »</title>
 <link>https://poligraph.fr/factchecks/2026-09-02-vrai-ou-faux-la-r-eacute-forme-du-concours-des-enseignants-a-t-elle-permis-de-quot-recruter-quasiment-agrave</link><guid isPermaLink="false">c_d1eaf02165d705d3</guid><pubDate>Wed, 02 Sep 2026 12:00:00 +0000</pubDate>
 <description>« C’est plus compliqué » selon Poligraph ; « C’est plus compliqué » selon franceinfo Vrai ou Fake</description></item>
-<item><title>Marine Tondelier : « Le pacte Dutreil, qui facilite la transmission des entreprises familiales, est "détourné" à des fins d'optimisation fiscale »</title>
-<link>https://www.franceinfo.fr/vrai-ou-fake/vrai-ou-faux-marine-tondelier-a-t-elle-raison-de-dire-qu-une-loi-sur-la-transmission-d-entreprises-familiales-est-detournee-pour-servir-d-optimisation-fiscale_8166221.html</link><guid isPermaLink="false">c_724c0fdac8dce407</guid><pubDate>Wed, 02 Sep 2026 12:00:00 +0000</pubDate>
-<description>« Plutôt Vrai » selon franceinfo Vrai ou Fake</description></item>
 </channel></rss>

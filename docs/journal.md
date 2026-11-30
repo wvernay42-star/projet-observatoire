@@ -21,6 +21,19 @@ Les décisions durables sont aussi consignées dans [decisions.md](decisions.md)
 | — | Hébergement préprod (`preprod`) / prod (`main`) | ✅ en ligne (26/10) — projet Vercel `votona-observatoire` ; production indexable depuis le 28/10 |
 | — | Liens Votona → Observatoire | ⏳ actifs sur `draft` (test, 26/10) ; `main` sur demande du porteur |
 
+## 2026-11-30 — Routine quotidienne
+
+- Candidats : synchronisation depuis https://votona.fr/ (pas de clone Votona) : 0 ajouté, 0 modifié, 0 absent ; 3 à confirmer (Selma Labib, Antoine Mikolajczak, Teddy Riner).
+- Décisions de l'admin (Supabase) : 2 décisions appliquées (attribution : déclaration du 24/11 sur les agressions de maires → Olivier Galzi ; parti : Christophe Béchu, déclaration du 26/11 → sans étiquette), 0 ignorée. `rating_map.csv` non modifié.
+- Collecte : google_factcheck 33 récupérées, 1 nouvelle (20 Minutes, publication sur Ursula von der Leyen) ; datacommons_feed 4 récupérées, 0 nouvelle. Base : 7 714 vérifications (rechargée depuis data/store : 7 713).
+- Claims : auto_sure 479, validated 327, to_review 0, rejected 6 816. Exportées : 806 (+1, la déclaration d'Olivier Galzi), dont 255 de personnes liées à un candidat Votona (comptage sur `votona_id` dans data/export/facts.json).
+- Files déposées dans Supabase : libellés 0, attributions 0, partis 1 (Olivier Galzi, déclaration du 24/11, aucun parti connu), sources 7.
+- Part de verdicts positifs (toutes / attribuées) : TF1 Info 20,5 % / 40,6 % ; franceinfo 29,0 % / 37,2 % ; AFP Factuel 0,4 % / 2,7 % ; Poligraph 20,8 % / 24,4 % ; Les Décodeurs 1,6 % / 4,2 % ; 20 Minutes 10,9 % / 31,8 % ; Libération CheckNews 0 % / —.
+- Alertes : aucun résultat nouveau depuis 3 jours pour datacommons_feed. Aucune erreur de connecteur.
+- Images de partage : rien à créer.
+- Portraits : 1 traité ce jour (Olivier Galzi, pas de photo libre), puis lot interrompu car Wikimedia limite l'accès (6e passage de suite) ; 212 personnes, 205 traitées (100 ok), 7 restantes.
+- Beta : build_beta exécuté (806 déclarations), artefact republié (version 42). 96 tests passent.
+
 ## 2026-11-29 — Routine quotidienne
 
 - Candidats : synchronisation depuis https://votona.fr/ (pas de clone Votona) : 0 ajouté, 0 modifié, 0 absent ; 3 à confirmer (Selma Labib, Antoine Mikolajczak, Teddy Riner).

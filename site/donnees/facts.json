@@ -10,7 +10,7 @@
    "id": null,
    "name": null,
    "short_name": null,
-   "status": "none",
+   "status": "no_party",
    "name_at_date": null,
    "short_name_at_date": null
   },
@@ -109,6 +109,42 @@
     "rating_original": "En partie vrai",
     "rating_normalized": "half_true",
     "review_date": "2026-11-25"
+   }
+  ]
+ },
+ {
+  "id": "c_7d07a705a49a00b5",
+  "person": {
+   "id": "Q3351059",
+   "name": "Olivier Galzi",
+   "votona_id": null
+  },
+  "party": {
+   "id": null,
+   "name": null,
+   "short_name": null,
+   "status": "none",
+   "name_at_date": null,
+   "short_name_at_date": null
+  },
+  "claim_text": "Les maires sont victimes de \"250 agressions physiques\" chaque année en France",
+  "claim_date": "2026-11-24",
+  "date_precision": "day",
+  "date_is_fallback": false,
+  "country": "FR",
+  "attribution_status": "validated",
+  "theme": null,
+  "votona_topics": [],
+  "verdict": "mostly_true",
+  "reviews": [
+   {
+    "source_id": "tf1info_verificateurs",
+    "source_name": "TF1 Info – Les Vérificateurs",
+    "url": "https://www.tf1info.fr/societe/verif-les-maires-sont-ils-victimes-de-250-agressions-physiques-chaque-annee-en-france-2478397.html",
+    "title": "VÉRIF' - Les maires sont-ils victimes de \"250 agressions physiques\" chaque année en France ?",
+    "rating_original": "Plutôt vrai",
+    "rating_normalized": "mostly_true",
+    "review_date": "2026-11-26"
    }
   ]
  },
