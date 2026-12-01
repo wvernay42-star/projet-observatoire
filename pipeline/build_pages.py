@@ -856,7 +856,7 @@ def methode_page(site: Site) -> str:
     body = f"""<div class="prose">
 <nav class="mtabs" aria-label="Méthodes de Votona"><a href="{VOTONA}/methode/">Le test Votona</a><a href="/methode/" aria-current="page">L'Observatoire</a></nav>
 <section class="mhero"><div><h1>Méthode de l'Observatoire</h1><p>D'où viennent les vérifications, comment elles sont rattachées aux personnalités et aux partis, et ce que l'Observatoire ne fait jamais.</p></div></section>
-<nav class="mtoc" aria-label="Sommaire"><a href="#principes">Principes</a><a href="#recoupement">Recoupement et divergences</a><a href="#sujets">Sujets</a><a href="#votona">Votona et l'Observatoire</a><a href="#redactions">Rédactions suivies</a><a href="#echelle">Échelle commune</a><a href="#donnees">Données ouvertes</a><a href="#limites">Limites de la version bêta</a><a href="#droits">Contester une entrée, vos droits</a></nav>
+<nav class="mtoc" aria-label="Sommaire"><a href="#principes">Principes</a><a href="#recoupement">Recoupement et divergences</a><a href="#sujets">Sujets</a><a href="#votona">Votona et l'Observatoire</a><a href="#redactions">Rédactions suivies</a><a href="#echelle">Échelle commune</a><a href="#donnees">Données ouvertes</a><a href="#limites">Limites actuelles</a><a href="#droits">Contester une entrée, vos droits</a></nav>
 <p>L'Observatoire ne produit aucun verdict. Il recense des vérifications publiées par des rédactions de fact-checking, les rattache à des personnalités politiques identifiées et les rend consultables par période, parti, personne, sujet, verdict et rédaction.</p>
 <h2 id="principes">Principes</h2>
 <ul>
@@ -884,7 +884,7 @@ def methode_page(site: Site) -> str:
 {labels_html}
 <h2 id="donnees">Données ouvertes</h2>
 <p>Toute la base publiée est téléchargeable et réutilisable en citant l'Observatoire et chaque rédaction : <a href="/donnees/facts.json">JSON</a>, <a href="/donnees/facts.csv">CSV</a> et <a href="/flux.xml">flux RSS des dernières vérifications</a>. Métadonnées seulement : pour lire une vérification, suivez le lien vers la rédaction.</p>
-<h2 id="limites">Limites de la version bêta</h2>
+<h2 id="limites">Limites actuelles</h2>
 <ul>
 <li>Périmètre : France ; personnalités ayant exercé une fonction publique depuis 2017, et tous les candidats 2027 de la liste Votona.</li>
 <li>Certains libellés intermédiaires sont classés « non classable » en attendant leur validation.</li>
