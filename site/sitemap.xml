@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://observatoire.votona.fr/</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://observatoire.votona.fr/candidats/</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://observatoire.votona.fr/personnalites/</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://observatoire.votona.fr/partis/</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://observatoire.votona.fr/sujets/</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://observatoire.votona.fr/methode/</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://observatoire.votona.fr/vous-etes-cite/</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://observatoire.votona.fr/credits-photos/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://observatoire.votona.fr/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://observatoire.votona.fr/candidats/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://observatoire.votona.fr/personnalites/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://observatoire.votona.fr/partis/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://observatoire.votona.fr/sujets/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://observatoire.votona.fr/methode/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://observatoire.votona.fr/vous-etes-cite/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://observatoire.votona.fr/credits-photos/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://observatoire.votona.fr/candidats/bardella/</loc><lastmod>2026-11-16</lastmod></url>
 <url><loc>https://observatoire.votona.fr/candidats/philippe/</loc><lastmod>2026-08-27</lastmod></url>
 <url><loc>https://observatoire.votona.fr/candidats/attal/</loc><lastmod>2026-04-09</lastmod></url>
@@ -85,7 +85,7 @@
 <url><loc>https://observatoire.votona.fr/personnalites/christophe-bechu/</loc><lastmod>2026-11-27</lastmod></url>
 <url><loc>https://observatoire.votona.fr/personnalites/christophe-gomart/</loc><lastmod>2025-03-09</lastmod></url>
 <url><loc>https://observatoire.votona.fr/personnalites/christopher-weissberg/</loc><lastmod>2024-02-13</lastmod></url>
-<url><loc>https://observatoire.votona.fr/personnalites/clemence-guette/</loc><lastmod>2026-11-09</lastmod></url>
+<url><loc>https://observatoire.votona.fr/personnalites/clemence-guette/</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://observatoire.votona.fr/personnalites/clement-beaune/</loc><lastmod>2023-09-21</lastmod></url>
 <url><loc>https://observatoire.votona.fr/personnalites/clementine-autain/</loc><lastmod>2026-11-19</lastmod></url>
 <url><loc>https://observatoire.votona.fr/personnalites/cyrielle-chatelain/</loc><lastmod>2022-12-15</lastmod></url>
@@ -285,6 +285,6 @@
 <url><loc>https://observatoire.votona.fr/sujets/securite/</loc><lastmod>2026-11-25</lastmod></url>
 <url><loc>https://observatoire.votona.fr/sujets/ecologie/</loc><lastmod>2026-10-16</lastmod></url>
 <url><loc>https://observatoire.votona.fr/sujets/europe/</loc><lastmod>2026-11-24</lastmod></url>
-<url><loc>https://observatoire.votona.fr/sujets/societe/</loc><lastmod>2026-11-07</lastmod></url>
+<url><loc>https://observatoire.votona.fr/sujets/societe/</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://observatoire.votona.fr/sujets/defense/</loc><lastmod>2026-11-20</lastmod></url>
 </urlset>

@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0"><channel><title>Votona Observatoire - dernières vérifications</title><link>https://observatoire.votona.fr/</link>
 <description>Les dernières déclarations politiques vérifiées par les rédactions françaises de fact-checking, avec le verdict d'origine.</description>
-<language>fr</language><lastBuildDate>Mon, 30 Nov 2026 05:01:02 +0000</lastBuildDate>
+<language>fr</language><lastBuildDate>Tue, 01 Dec 2026 05:00:34 +0000</lastBuildDate>
+<item><title>Clémence Guetté : « En France métropolitaine, 27% des femmes enceintes continuent de consommer de l'alcool durant leur grossesse »</title>
+<link>https://www.tf1info.fr/sante/verif-une-femme-sur-quatre-continue-t-elle-de-boire-de-l-alcool-pendant-sa-grossesse-en-france-metropolitaine-2479019.html</link><guid isPermaLink="false">c_9a4a7b4cd18ba7db</guid><pubDate>Mon, 30 Nov 2026 12:00:00 +0000</pubDate>
+<description>« En partie vrai » selon TF1 Info – Les Vérificateurs</description></item>
 <item><title>Christophe Béchu : « David Lisnard est un des maires qui dépense le plus d'argent public par habitant en dépenses de fonctionnaires dans sa ville »</title>
 <link>https://www.tf1info.fr/politique/elections/presidentielle/verif-dirigee-par-david-lisnard-la-ville-de-cannes-est-elle-l-une-de-celles-qui-depensent-le-plus-pour-leur-personnel-municipal-2478602.html</link><guid isPermaLink="false">c_67894d2fe7436783</guid><pubDate>Fri, 27 Nov 2026 12:00:00 +0000</pubDate>
 <description>« Plutôt vrai » selon TF1 Info – Les Vérificateurs</description></item>
@@ -149,7 +152,4 @@
 <item><title>Emmanuel Macron : « À l'époque où j'étais élèves, les vacances d'été commençaient au 14 juillet »</title>
 <link>https://poligraph.fr/factchecks/2026-09-02-verif-x27-emmanuel-macron-assure-qu-x27-a-son-epoque-les-vacances-d-x27-ete-commencaient-autour-du-14</link><guid isPermaLink="false">c_bcca6625c1f9c10c</guid><pubDate>Wed, 02 Sep 2026 12:00:00 +0000</pubDate>
 <description>« Faux » selon Poligraph ; « Faux » selon TF1 Info – Les Vérificateurs</description></item>
-<item><title>Édouard Geffray : « La réforme du concours des enseignants a permis de "recruter quasiment à plein" »</title>
-<link>https://poligraph.fr/factchecks/2026-09-02-vrai-ou-faux-la-r-eacute-forme-du-concours-des-enseignants-a-t-elle-permis-de-quot-recruter-quasiment-agrave</link><guid isPermaLink="false">c_d1eaf02165d705d3</guid><pubDate>Wed, 02 Sep 2026 12:00:00 +0000</pubDate>
-<description>« C’est plus compliqué » selon Poligraph ; « C’est plus compliqué » selon franceinfo Vrai ou Fake</description></item>
 </channel></rss>

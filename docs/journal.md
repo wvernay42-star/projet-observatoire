@@ -21,6 +21,19 @@ Les décisions durables sont aussi consignées dans [decisions.md](decisions.md)
 | — | Hébergement préprod (`preprod`) / prod (`main`) | ✅ en ligne (26/10) — projet Vercel `votona-observatoire` ; production indexable depuis le 28/10 |
 | — | Liens Votona → Observatoire | ⏳ actifs sur `draft` (test, 26/10) ; `main` sur demande du porteur |
 
+## 2026-12-01 — Routine quotidienne
+
+- Candidats : synchronisation depuis https://votona.fr/ (pas de clone Votona) : 0 ajouté, 0 modifié, 0 absent ; 3 à confirmer (Selma Labib, Antoine Mikolajczak, Teddy Riner).
+- Décisions de l'admin (Supabase) : 1 décision appliquée (parti : Olivier Galzi, déclaration du 24/11 → sans étiquette), 0 ignorée. `rating_map.csv` non modifié.
+- Collecte : google_factcheck 40 récupérées, 7 nouvelles (AFP Factuel 4, TF1 Info 3, dont une déclaration de Clémence Guetté) ; datacommons_feed 4 récupérées, 0 nouvelle. Base : 7 721 vérifications (rechargée depuis data/store : 7 714).
+- Claims : auto_sure 480, validated 327, to_review 0, rejected 6 822. Exportées : 807 (+1, la déclaration de Clémence Guetté du 26/11 sur l'alcool pendant la grossesse), dont 255 de personnes liées à un candidat Votona (comptage sur `votona_id` dans data/export/facts.json).
+- Files déposées dans Supabase : libellés 0, attributions 0, partis 1 (Clémence Guetté, déclaration du 26/11, rattachement ambigu LFI / Parti de Gauche), sources 7.
+- Part de verdicts positifs (toutes / attribuées) : TF1 Info 20,4 % / 40,5 % ; franceinfo 29,0 % / 37,2 % ; AFP Factuel 0,4 % / 2,7 % ; Poligraph 20,8 % / 24,4 % ; Les Décodeurs 1,6 % / 4,2 % ; 20 Minutes 10,9 % / 31,8 % ; Libération CheckNews 0 % / —.
+- Alertes : aucun résultat nouveau depuis 3 jours pour datacommons_feed. Aucune erreur de connecteur.
+- Images de partage : rien à créer.
+- Portraits : 0 traité ce jour, lot interrompu car Wikimedia limite l'accès (7e passage de suite) ; 212 personnes, 205 traitées (100 ok), 7 restantes.
+- Beta : build_beta exécuté (807 déclarations), artefact republié (version 43). 96 tests passent.
+
 ## 2026-11-30 — Routine quotidienne
 
 - Candidats : synchronisation depuis https://votona.fr/ (pas de clone Votona) : 0 ajouté, 0 modifié, 0 absent ; 3 à confirmer (Selma Labib, Antoine Mikolajczak, Teddy Riner).

@@ -93,17 +93,17 @@
    "last_review_date": "2023-08-21"
   },
   "Q109969696": {
-   "n_claims": 3,
+   "n_claims": 4,
    "verdicts": {
     "true": 1,
     "mostly_true": 1,
-    "half_true": 0,
+    "half_true": 1,
     "mostly_false": 1,
     "false": 0,
     "unrated": 0
    },
    "n_sources": 2,
-   "last_review_date": "2026-11-09"
+   "last_review_date": "2026-11-30"
   },
   "Q110998923": {
    "n_claims": 2,
@@ -3542,17 +3542,17 @@
  },
  "country": {
   "FR": {
-   "n_claims": 806,
+   "n_claims": 807,
    "verdicts": {
     "true": 135,
     "mostly_true": 132,
-    "half_true": 131,
+    "half_true": 132,
     "mostly_false": 176,
     "false": 206,
     "unrated": 26
    },
    "n_sources": 6,
-   "last_review_date": "2026-11-27"
+   "last_review_date": "2026-11-30"
   }
  },
  "month": {
@@ -4766,17 +4766,17 @@
    "last_review_date": "2026-10-31"
   },
   "2026-11": {
-   "n_claims": 25,
+   "n_claims": 26,
    "verdicts": {
     "true": 4,
     "mostly_true": 6,
-    "half_true": 6,
+    "half_true": 7,
     "mostly_false": 7,
     "false": 1,
     "unrated": 1
    },
    "n_sources": 4,
-   "last_review_date": "2026-11-27"
+   "last_review_date": "2026-11-30"
   }
  }
 }

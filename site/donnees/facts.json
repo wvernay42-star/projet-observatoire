@@ -36,6 +36,42 @@
   ]
  },
  {
+  "id": "c_9a4a7b4cd18ba7db",
+  "person": {
+   "id": "Q109969696",
+   "name": "Clémence Guetté",
+   "votona_id": null
+  },
+  "party": {
+   "id": null,
+   "name": null,
+   "short_name": null,
+   "status": "ambiguous",
+   "name_at_date": null,
+   "short_name_at_date": null
+  },
+  "claim_text": "En France métropolitaine, 27% des femmes enceintes continuent de consommer de l'alcool durant leur grossesse",
+  "claim_date": "2026-11-26",
+  "date_precision": "day",
+  "date_is_fallback": false,
+  "country": "FR",
+  "attribution_status": "auto_sure",
+  "theme": "Société",
+  "votona_topics": [],
+  "verdict": "half_true",
+  "reviews": [
+   {
+    "source_id": "tf1info_verificateurs",
+    "source_name": "TF1 Info – Les Vérificateurs",
+    "url": "https://www.tf1info.fr/sante/verif-une-femme-sur-quatre-continue-t-elle-de-boire-de-l-alcool-pendant-sa-grossesse-en-france-metropolitaine-2479019.html",
+    "title": "VÉRIF' - Une femme sur quatre continue-t-elle de boire de l'alcool pendant sa grossesse en France métropolitaine ?",
+    "rating_original": "En partie vrai",
+    "rating_normalized": "half_true",
+    "review_date": "2026-11-30"
+   }
+  ]
+ },
+ {
   "id": "c_8273ccd37353daa5",
   "person": {
    "id": "Q131660",
@@ -123,7 +159,7 @@
    "id": null,
    "name": null,
    "short_name": null,
-   "status": "none",
+   "status": "no_party",
    "name_at_date": null,
    "short_name_at_date": null
   },
