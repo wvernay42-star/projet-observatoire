@@ -385,7 +385,6 @@ const LEVEL = Object.fromEntries(LEVELS.map(([k, l, i]) => [k, { label: l, idx: 
 const TABS = [["accueil", "Accueil"], ["faits", "Faits vérifiés"], ["sujets", "Sujets"]];
 // La Méthode s'ouvre par l'icône « ? » du bandeau et le pied de page, comme la FAQ de Votona.
 const VIEWS = [...TABS, ["personnalites", "Personnalités"], ["partis", "Partis"], ["methodologie", "Méthode"]];
-const SCOPES = [["candidats", "Candidats 2027"], ["partis", "Leurs partis"], ["tout", "Toute la vie politique"]];
 // Les 7 familles de sujets de Votona, dans son ordre.
 const FAMILIES = [["economie", "Économie & travail"], ["social", "Protection sociale"], ["securite", "Sécurité & immigration"], ["ecologie", "Écologie"], ["europe", "Europe & institutions"], ["societe", "Société"], ["defense", "Défense & numérique"]];
 // Couleur et accessoire de chaque famille : mêmes que Votona (CATEGORY_META.pop, assets/props).
@@ -423,7 +422,7 @@ const votonaTopics = (DATA.topics || []).map((t) => ({ ...t, family: FAMILY_ID[t
 const today = DATA.generated_at ? DATA.generated_at.slice(0, 10) : new Date().toISOString().slice(0, 10);
 const inScope2027 = (f) => candidateById[f.person.id] || (f.party.id && candidateParties.has(f.party.id));
 
-const DEFAULTS = { scope: "candidats", period: "all", from: "", to: "", dateBy: "claim", party: "", person: "", source: "", family: "", multi: false, verdicts: new Set(LEVELS.map((l) => l[0])) };
+const DEFAULTS = { scope: "tout", period: "all", from: "", to: "", dateBy: "claim", party: "", person: "", source: "", family: "", multi: false, verdicts: new Set(LEVELS.map((l) => l[0])) };
 const state = { view: "accueil", id: null, ...DEFAULTS, verdicts: new Set(DEFAULTS.verdicts), limit: 30, report: null, who: "candidats", q: "" };
 
 const $ = (id) => document.getElementById(id);
@@ -548,9 +547,6 @@ function filtersBar() {
     el("label", { for: "f-to" }, "Au", el("input", { type: "date", id: "f-to", value: state.to, on: { change: (e) => { state.to = e.target.value; render(); } } })),
   ] : [];
   return el("section", { class: "filters", "aria-label": "Filtres" },
-    el("fieldset", {}, el("legend", { text: "Périmètre" }), el("div", { class: "scope" }, SCOPES.map(([k, l]) => el("button", {
-      type: "button", class: "pill", "aria-pressed": String(state.scope === k), on: { click: () => { state.scope = k; state.limit = 30; render(); } },
-    }, l)))),
     sel("f-period", "Période", state.period, [["all", "Toute la période"], ["7", "7 derniers jours"], ["30", "30 derniers jours"], ["365", "12 derniers mois"], ["year", "Année " + today.slice(0, 4)], ["custom", "Personnalisée…"]], (v) => (state.period = v)),
     ...custom,
     sel("f-dateby", "Dater par", state.dateBy, [["claim", "Date de la déclaration"], ["review", "Date de la vérification"]], (v) => (state.dateBy = v)),

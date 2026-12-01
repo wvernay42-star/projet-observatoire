@@ -21,6 +21,10 @@ Les décisions durables sont aussi consignées dans [decisions.md](decisions.md)
 | — | Hébergement préprod (`preprod`) / prod (`main`) | ✅ en ligne (26/10) — projet Vercel `votona-observatoire` ; production indexable depuis le 28/10 |
 | — | Liens Votona → Observatoire | ⏳ actifs sur `draft` (test, 26/10) ; `main` sur demande du porteur |
 
+## 2026-12-01 — « Faits vérifiés » : filtre Périmètre retiré
+
+- À la demande du porteur : le filtre « Périmètre » (Candidats 2027 / Leurs partis / Toute la vie politique) est retiré de « Tous les faits », qui montre désormais toute la vie politique (807 déclarations). Les sous-onglets « Tous les faits / Candidats 2027 / Partis » restent ; « Réinitialiser » revient à toute la vie politique. `rating_map.csv` non modifié.
+
 ## 2026-12-01 — Routine quotidienne
 
 - Candidats : synchronisation depuis https://votona.fr/ (pas de clone Votona) : 0 ajouté, 0 modifié, 0 absent ; 3 à confirmer (Selma Labib, Antoine Mikolajczak, Teddy Riner).
