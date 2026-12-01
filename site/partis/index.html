@@ -25,7 +25,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Work+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/observatoire.css">
 <script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/assets/search.js?v=1"></script>
 </head>
 <body>
 <div class="masthead" id="top">
@@ -53,6 +52,8 @@
     var term = norm(q.value.trim()), visible = 0;
     items.forEach(function(el){ var ok = !term || norm(el.getAttribute("data-search")).indexOf(term) !== -1; el.hidden = !ok; if(ok) visible++; });
     document.getElementById("no-match").style.display = visible ? "none" : "block";
+    document.querySelectorAll("section.sect").forEach(function(sec){ var its = sec.querySelectorAll("[data-search]"); if(!its.length) return;
+      sec.hidden = ![].some.call(its, function(el){ return !el.hidden; }); });
   });
 })();
 </script>

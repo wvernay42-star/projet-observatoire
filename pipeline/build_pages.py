@@ -364,6 +364,8 @@ SEARCH_JS = """<script>
     var term = norm(q.value.trim()), visible = 0;
     items.forEach(function(el){ var ok = !term || norm(el.getAttribute("data-search")).indexOf(term) !== -1; el.hidden = !ok; if(ok) visible++; });
     document.getElementById("no-match").style.display = visible ? "none" : "block";
+    document.querySelectorAll("section.sect").forEach(function(sec){ var its = sec.querySelectorAll("[data-search]"); if(!its.length) return;
+      sec.hidden = ![].some.call(its, function(el){ return !el.hidden; }); });
   });
 })();
 </script>"""
@@ -459,7 +461,6 @@ def page(site: Site, path: str, title: str, description: str, tab: str, body: st
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Work+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/observatoire.css">
 <script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/assets/search.js?v=1"></script>
 {ld_html}</head>
 <body>
 <div class="masthead" id="top">
@@ -546,23 +547,6 @@ def home_prerender(site: Site) -> str:
 def home_nav() -> str:
     return "".join(f'<a href="{href}"{" aria-current=\"page\"" if key == "accueil" else ""}>{label}'
                    f'{"<span class=\"lg\"> vérifiés</span>" if key == "faits" else ""}</a>' for key, href, label in TABS)
-
-
-def search_index(site: Site) -> list[dict[str, Any]]:
-    """Index de la recherche globale (web/beta/search.js) : personnalités vérifiées, candidats 2027, partis, sujets."""
-    out: list[dict[str, Any]] = []
-    for pid, url in site.person_url.items():
-        n = len(site.of_person(pid))
-        cand = site.candidate_by_pid.get(pid)
-        if not n and not cand:
-            continue
-        out.append({"t": site.persons[pid], "k": "Candidat 2027 · " + cand["votona_party"] if cand else "Personnalité", "u": url, "n": n, **({"top": 1} if cand and n else {})})
-    for party_id, url in site.party_url.items():
-        n = sum(f["party"]["id"] == party_id for f in site.facts)
-        out.append({"t": site.parties[party_id], "k": "Parti", "u": url, "n": n})
-    for fid, label in FAMILIES:
-        out.append({"t": label, "k": "Sujet", "u": f"/sujets/{fid}/", "n": sum(f["family"] == fid for f in site.facts)})
-    return out
 
 
 def breadcrumb_ld(*items: tuple[str, str]) -> dict[str, Any]:
@@ -728,8 +712,6 @@ def index_pages(site: Site) -> dict[str, str]:
                                           [(len(with_facts), "candidats vérifiés"), (len(scoped), "déclarations vérifiées")],
                                           ("societe", "europe", "defense")),
                                     facts_tabs("candidats"),
-                                    '<div class="btn-pair"><a class="btn btn-ghost" href="/#faits">Tous les faits</a>'
-                                    '<a class="btn btn-ghost" href="/sujets/">Les faits par sujet</a></div>',
                                     search_box("Rechercher un candidat ou un parti…", "Aucun candidat ne correspond à cette recherche."),
                                     LEGEND, f'<section class="sect"><h2>{plural(len(items), "candidat avec vérification", "candidats avec au moins une vérification")}</h2><ul class="vlist">{"".join(items)}</ul></section>',
                                     f'<section class="sect"><h2>{plural(len(items_none), "candidat sans vérification à ce jour", "candidats sans vérification à ce jour")}</h2>'
@@ -991,7 +973,6 @@ def build(site: Site, site_dir: Path) -> list[str]:
     """Écrit toutes les pages et le plan du site ; renvoie les adresses indexables."""
     (site_dir / "assets").mkdir(parents=True, exist_ok=True)
     (site_dir / "assets" / "observatoire.css").write_text(stylesheet(), encoding="utf-8")
-    (site_dir / "assets" / "search.js").write_text((TEMPLATE.parent / "search.js").read_text(encoding="utf-8"), encoding="utf-8")
     for d in ("candidats", "personnalites", "partis", "sujets", "methode", "vous-etes-cite", "credits-photos"):  # pages recréées à chaque fois
         if (site_dir / d).exists():
             shutil.rmtree(site_dir / d)
@@ -1031,7 +1012,6 @@ def build(site: Site, site_dir: Path) -> list[str]:
         out.write_text(html, encoding="utf-8")
     (site_dir / "404.html").write_text(not_found_page(site), encoding="utf-8")
     (site_dir / "donnees").mkdir(exist_ok=True)
-    (site_dir / "donnees" / "recherche.json").write_text(json.dumps(search_index(site), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (site_dir / "donnees" / "votona.json").write_text(
         json.dumps(votona_summary(site), ensure_ascii=False, indent=1), encoding="utf-8")
     lastmod = site.generated_at[:10]

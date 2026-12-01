@@ -21,6 +21,12 @@ Les décisions durables sont aussi consignées dans [decisions.md](decisions.md)
 | — | Hébergement préprod (`preprod`) / prod (`main`) | ✅ en ligne (26/10) — projet Vercel `votona-observatoire` ; production indexable depuis le 28/10 |
 | — | Liens Votona → Observatoire | ⏳ actifs sur `draft` (test, 26/10) ; `main` sur demande du porteur |
 
+## 2026-12-01 (fin) — Retours du porteur sur la refonte
+
+- Recherche globale retirée (bouton de la barre d'onglets, `web/beta/search.js`, index `recherche.json`) : la recherche des listes suffit.
+- Page Candidats 2027 : boutons « Tous les faits » et « Les faits par sujet » retirés.
+- Recherche de la page Partis corrigée : les tuiles masquées restaient affichées (règle `[hidden]` absente des pages fixes) ; une section sans résultat se masque aussi.
+
 ## 2026-12-01 (suite) — Refonte UX en 7 lots (analyse ergonomique du jour)
 
 1. « Tous les faits » : filtres repliés (Sujet, Parti, Personne avec suggestions + « Plus de filtres » ; tout derrière « Filtrer » sur mobile), pastilles de filtres actifs supprimables, « Tout effacer ». Premier fait : 1 936 → 833 px sur mobile.
