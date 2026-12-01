@@ -793,7 +793,7 @@ def index_pages(site: Site) -> dict[str, str]:
                                        f"Les déclarations vérifiées classées selon les 7 familles et les {len(site.topics)} sujets du test Votona. "
                                        "Le thème est attribué automatiquement à partir de la déclaration et du titre de l'article : il est indicatif et ne qualifie jamais le propos.",
                                        [(len(site.topics), "sujets suivis"), (7, "thèmes"), (len(site.facts), "déclarations vérifiées")],
-                                       ("ecologie", "defense", "economie"), color="#13A27A"),
+                                       ("ecologie", "defense", "economie")),
                                  f'<a class="btn btn-accent" href="{VOTONA}/">{MASCOT}Et toi ? Réponds aux questions et découvre quel candidat te correspond</a>',
                                  family_tiles(site.facts),
                                  '<section class="sect"><h2>Angles morts</h2>'
