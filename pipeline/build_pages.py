@@ -412,8 +412,14 @@ ICON_FAQ = ('<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke=
             '<path d="M9.3 9.2a2.7 2.7 0 1 1 3.9 2.4c-1 .5-1.7 1.1-1.7 2.4"/><line x1="12" y1="17.2" x2="12" y2="17.21"/></svg>')
 ICON_USER = ('<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>')
 # Le compte est celui de Votona (même base Supabase) : l'icône mène à « Mon compte » sur votona.fr.
-# Personnalités et partis sont des vues de « Faits vérifiés » (onglets facts_tabs), pas des entrées de la barre.
-TABS = [("accueil", "/", "Accueil"), ("faits", "/#faits", "Faits"), ("sujets", "/sujets/", "Sujets")]
+# Barre d'onglets unique (plus de sous-onglets) ; l'accueil s'ouvre par le logo. Libellé court sur mobile + suite (.lg).
+TABS = [("faits", "/#faits", "Faits", " vérifiés"), ("candidats", "/candidats/", "Candidats", " 2027"),
+        ("partis", "/partis/", "Partis", ""), ("sujets", "/sujets/", "Sujets", "")]
+
+
+def tabs_html(active: str) -> str:
+    return "".join(f'<a href="{href}"{" aria-current=\"page\"" if key == active else ""}>{label}'
+                   f'{f"<span class=\"lg\">{more}</span>" if more else ""}</a>' for key, href, label, more in TABS)
 
 
 def social_html() -> str:
@@ -430,8 +436,7 @@ def og_image(kind: str, key: str) -> str:
 def page(site: Site, path: str, title: str, description: str, tab: str, body: str,
          indexable: bool = True, ld: list[dict[str, Any]] | None = None, og: str = "/assets/og.jpg") -> str:
     robots = "" if INDEXABLE and indexable else '<meta name="robots" content="noindex, nofollow">\n'
-    nav = "".join(f'<a href="{href}"{" aria-current=\"page\"" if key == tab else ""}>'
-                  f'{label}{"<span class=\"lg\"> vérifiés</span>" if key == "faits" else ""}</a>' for key, href, label in TABS)
+    nav = tabs_html(tab)
     ld_html = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld or [])
     url = SITE_URL + path
     return f"""<!doctype html>
@@ -465,7 +470,7 @@ def page(site: Site, path: str, title: str, description: str, tab: str, body: st
 <body>
 <div class="masthead" id="top">
 <header class="topbar">
-  <a class="brand" href="/" title="Accueil de l'Observatoire"><span class="mark"><img src="/assets/logo-mark.svg" alt="" width="32" height="32"></span><span class="name">Votona</span><span class="year">OBSERVATOIRE</span><span class="beta-tag" title="Version bêta : mise à jour chaque jour, rattachements partisans encore incomplets">BÊTA</span></a>
+  <a class="brand" href="/" title="Accueil de l'Observatoire" aria-label="Accueil de Votona Observatoire"><span class="mark"><img src="/assets/logo-mark.svg" alt="" width="32" height="32"></span><span class="name">Votona</span><span class="year">OBSERVATOIRE</span><span class="beta-tag" title="Version bêta : mise à jour chaque jour, rattachements partisans encore incomplets">BÊTA</span></a>
   <div class="topbar-actions">
     <a class="sister-link" href="{VOTONA}/" title="Votona : le test présidentielle 2027, quel candidat te correspond ?">{ICON_TEST}<span>Le test 2027</span></a>
     <a class="icon-btn" href="{VOTONA}/?screen=account" title="Mon compte (Votona)" aria-label="Mon compte (Votona)">{ICON_USER}</a>
@@ -521,9 +526,9 @@ def home_prerender(site: Site) -> str:
              f'<div><b>{len(sources)}</b><span>rédactions suivies</span></div>'
              f'<a class="strip-link" href="/#faits-semaine"><b>{week}</b><span>cette semaine →</span></a></section>')
     entries = ('<div class="entries">'
+               f'<a class="entry" href="/#faits"><strong>Tous les faits</strong><span>{len(site.facts)} déclarations, {n_persons} personnalités</span><i aria-hidden="true">→</i></a>'
                f'<a class="entry" href="/candidats/"><strong>Candidats 2027</strong><span>{with_facts} sur {len(covered)} vérifiés</span><i aria-hidden="true">→</i></a>'
                f'<a class="entry" href="/partis/"><strong>Partis</strong><span>{n_parties} partis, au jour de la déclaration</span><i aria-hidden="true">→</i></a>'
-               f'<a class="entry" href="/personnalites/"><strong>Personnalités</strong><span>{n_persons} personnes vérifiées</span><i aria-hidden="true">→</i></a>'
                '<a class="entry" href="/sujets/"><strong>Sujets</strong><span>7 thèmes et leurs angles morts</span><i aria-hidden="true">→</i></a></div>')
     how = ('<ol class="how3">'
            "<li><strong>Le verdict est celui de la rédaction</strong><span>Avec son libellé d'origine et le lien vers l'article. L'Observatoire ne juge jamais.</span></li>"
@@ -545,8 +550,7 @@ def home_prerender(site: Site) -> str:
 
 
 def home_nav() -> str:
-    return "".join(f'<a href="{href}"{" aria-current=\"page\"" if key == "accueil" else ""}>{label}'
-                   f'{"<span class=\"lg\"> vérifiés</span>" if key == "faits" else ""}</a>' for key, href, label in TABS)
+    return tabs_html("")
 
 
 def breadcrumb_ld(*items: tuple[str, str]) -> dict[str, Any]:
@@ -615,7 +619,7 @@ def person_page(site: Site, pid: str) -> tuple[str, str, bool]:
             f"{name} : aucune déclaration vérifiée à ce jour par les rédactions françaises de fact-checking suivies.")
     ld = [breadcrumb_ld(("/", "Observatoire"), ("/candidats/" if cand else "/personnalites/", "Candidats 2027" if cand else "Personnalités"), (path, name))]
     og = og_image("candidats", cand["votona_id"]) if cand else og_image("pages", "personnalites")
-    return path, page(site, path, title, desc, "faits", "\n".join(parts), indexable=bool(facts), ld=ld, og=og), bool(facts)
+    return path, page(site, path, title, desc, "candidats" if cand else "faits", "\n".join(parts), indexable=bool(facts), ld=ld, og=og), bool(facts)
 
 
 def party_page(site: Site, party_id: str) -> tuple[str, str]:
@@ -646,7 +650,7 @@ def party_page(site: Site, party_id: str) -> tuple[str, str]:
     title = f"{name} : déclarations vérifiées de ses membres - Votona Observatoire"
     desc = (f"{plural(len(facts), 'déclaration', 'déclarations')} de membres de {name}, vérifiée{'s' if len(facts) > 1 else ''} par "
             "les rédactions françaises de fact-checking, avec le parti à la date de chaque déclaration.")
-    return path, page(site, path, title, desc, "faits", body + "\n" + GUIDE_LINKS, ld=[breadcrumb_ld(("/", "Observatoire"), ("/partis/", "Partis"), (path, name))], og=og_image("pages", "partis"))
+    return path, page(site, path, title, desc, "partis", body + "\n" + GUIDE_LINKS, ld=[breadcrumb_ld(("/", "Observatoire"), ("/partis/", "Partis"), (path, name))], og=og_image("pages", "partis"))
 
 
 def family_page(site: Site, fid: str) -> tuple[str, str]:
@@ -674,17 +678,6 @@ def family_page(site: Site, fid: str) -> tuple[str, str]:
                       og=og_image("sujets", fid))
 
 
-# La liste de toutes les personnalités (/personnalites/) n'est pas un onglet : on y va depuis « Candidats 2027 ».
-FACT_TABS = [("faits", 'Tous<span class="lg"> les faits</span>', "/#faits"), ("candidats", 'Candidats<span class="lg"> 2027</span>', "/candidats/"),
-             ("partis", "Partis", "/partis/")]
-
-
-def facts_tabs(active: str) -> str:
-    """Onglets de « Faits vérifiés » : tous les faits, par candidat, par parti."""
-    return ('<div class="tabs" role="tablist" aria-label="Faits vérifiés par">' + "".join(
-        f'<a href="{href}" role="tab" aria-selected="{str(key == active).lower()}">{label}</a>' for key, label, href in FACT_TABS) + "</div>")
-
-
 PEOPLE_INTRO = ("Aucun classement : le nombre de vérifications dépend des choix des rédactions, pas de la sincérité des personnes. "
                 "L'absence de vérification ne dit rien de l'exactitude des propos.")
 
@@ -707,11 +700,10 @@ def index_pages(site: Site) -> dict[str, str]:
                      f'<span class="nm">{escape(c["name"])}</span><span class="party">{escape(party)}</span>{meta}</span></a></li>')
     pages["/candidats/"] = page(site, "/candidats/", "Candidats à la présidentielle 2027 : déclarations vérifiées - Votona Observatoire",
                                 "Les déclarations des candidats à la présidentielle 2027 vérifiées par les rédactions françaises de fact-checking, candidat par candidat.",
-                                "faits", "\n".join([
+                                "candidats", "\n".join([
                                     intro("Les candidats 2027 vérifiés par les fact-\u2060checkers", PEOPLE_INTRO,
                                           [(len(with_facts), "candidats vérifiés"), (len(scoped), "déclarations vérifiées")],
                                           ("societe", "europe", "defense")),
-                                    facts_tabs("candidats"),
                                     search_box("Rechercher un candidat ou un parti…", "Aucun candidat ne correspond à cette recherche."),
                                     LEGEND, f'<section class="sect"><h2>{plural(len(items), "candidat avec vérification", "candidats avec au moins une vérification")}</h2><ul class="vlist">{"".join(items)}</ul></section>',
                                     f'<section class="sect"><h2>{plural(len(items_none), "candidat sans vérification à ce jour", "candidats sans vérification à ce jour")}</h2>'
@@ -783,14 +775,13 @@ def index_pages(site: Site) -> dict[str, str]:
     cp = site.candidate_parties
     pages["/partis/"] = page(site, "/partis/", "Partis politiques : déclarations vérifiées de leurs membres - Votona Observatoire",
                              "Les déclarations des membres de chaque parti, vérifiées par les rédactions françaises de fact-checking, selon le parti à la date de la déclaration.",
-                             "faits", "\n".join([
+                             "partis", "\n".join([
                                  intro("Les partis et leurs déclarations vérifiées",
                                        "Parti en vigueur à la date de chaque déclaration, d'après des affiliations publiques et datées. "
                                        + plural(unknown, "déclaration n'a", "déclarations n'ont") + " pas encore de parti renseigné et ne "
                                        + ("sont comptées" if unknown > 1 else "est comptée") + " dans aucun parti.",
                                        [(len(ids), "partis"), (len([p for p in ids if p in cp]), "partis de candidats 2027")],
                                        ("europe", "economie", "social")),
-                                 facts_tabs("partis"),
                                  search_box("Rechercher un parti ou un candidat…", "Aucun parti ne correspond à cette recherche."),
                                  block("Partis des candidats 2027", [p for p in ids if p in cp]),
                                  block("Autres partis", [p for p in ids if p not in cp]), SEARCH_JS]), og=og_image("pages", "partis"))

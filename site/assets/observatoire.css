@@ -95,7 +95,9 @@ main.wrap { display: flex; flex-direction: column; gap: 20px; padding-block: 28p
 .pcontrols { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: end; }
 .pcontrols label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
 .pcontrols select { min-height: 44px; font: inherit; font-weight: 400; font-size: 14px; padding: 0 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--fg); }
-.pcontrols .q { margin: 0; }
+.pcontrols .q { margin: 0; width: 100%; box-sizing: border-box; }
+.pcontrols > * { min-width: 0; }
+.pcontrols select { width: 100%; max-width: 100%; }
 @media (max-width: 640px) { .pcontrols { grid-template-columns: 1fr 1fr; } .pcontrols .q { grid-column: 1 / -1; } }
 .az { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 2px; padding: 6px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
 .az::-webkit-scrollbar { display: none; }

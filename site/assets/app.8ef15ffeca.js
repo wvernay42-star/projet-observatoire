@@ -8,10 +8,10 @@ const LEVELS = [
 const LEVEL = Object.fromEntries(LEVELS.map(([k, l, i]) => [k, { label: l, idx: i }]));
 // Une vue = un usage : l'accueil résume, « Faits vérifiés » est le seul endroit à filtres complets,
 // les autres vues entrent par une personne, un parti ou un sujet.
-// Personnalités et partis sont des vues de « Faits vérifiés » (onglets factsTabs), pas des entrées de la barre.
-const TABS = [["accueil", "Accueil"], ["faits", "Faits vérifiés"], ["sujets", "Sujets"]];
+// Barre d'onglets unique (plus de sous-onglets) ; l'accueil s'ouvre par le logo. Même barre que TABS de pipeline/build_pages.py.
+const TABS = [["faits", "Faits vérifiés"], ["personnalites", "Candidats 2027"], ["partis", "Partis"], ["sujets", "Sujets"]];
 // La Méthode s'ouvre par l'icône « ? » du bandeau et le pied de page, comme la FAQ de Votona.
-const VIEWS = [...TABS, ["personnalites", "Personnalités"], ["partis", "Partis"], ["methodologie", "Méthode"]];
+const VIEWS = [["accueil", "Accueil"], ...TABS, ["methodologie", "Méthode"]];
 // Les 7 familles de sujets de Votona, dans son ordre.
 const FAMILIES = [["economie", "Économie & travail"], ["social", "Protection sociale"], ["securite", "Sécurité & immigration"], ["ecologie", "Écologie"], ["europe", "Europe & institutions"], ["societe", "Société"], ["defense", "Défense & numérique"]];
 // Couleur et accessoire de chaque famille : mêmes que Votona (CATEGORY_META.pop, assets/props).
@@ -156,18 +156,6 @@ function fromHash() {
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
 
 /* ---------- composants ---------- */
-// Onglets de « Faits vérifiés » : tous les faits, par candidat, par parti.
-// La liste de toutes les personnalités n'est pas un onglet : on y va depuis « Candidats 2027 ».
-const FACT_TABS = [["faits", ["Tous", el("span", { class: "lg", text: " les faits" })]], ["candidats", ["Candidats", el("span", { class: "lg", text: " 2027" })]], ["partis", "Partis"]];
-function factsTabs(active) {
-  return el("div", { class: "tabs", role: "tablist", "aria-label": "Faits vérifiés par" }, FACT_TABS.map(([k, label]) => {
-    const view = k === "faits" ? "faits" : k === "partis" ? "partis" : "personnalites";
-    const attrs = { role: "tab", "aria-selected": String(k === active) };
-    const href = k === "faits" ? null : k === "partis" ? staticUrl("partis") : staticUrl("personnalites");
-    return href ? el("a", { ...attrs, href }, label)
-      : el("button", { ...attrs, type: "button", on: { click: () => { if (view === "personnalites") { state.who = k; state.q = ""; } go(view); } } }, label);
-  }));
-}
 // Filtres de « Tous les faits » : 3 filtres principaux visibles (sujet, parti, personne), le reste sous « Plus de filtres » ;
 // sur mobile, tout est replié derrière « Filtrer ». Les filtres actifs s'affichent en pastilles supprimables.
 function activeFilters() {
@@ -370,9 +358,9 @@ const views = {
         el("ul", { class: "latest" }, latest.map(latestRow))),
       el("section", { class: "sect" }, sectHead("Explorer"),
         el("div", { class: "entries" },
+          entry("faits", "Tous les faits", facts.length + " déclarations, " + nPersons + " personnalités"),
           entry("personnalites", "Candidats 2027", withFacts + " sur " + covered.length + " vérifiés", "candidats"),
           entry("partis", "Partis", nParties + " partis, au jour de la déclaration"),
-          entry("personnalites", "Personnalités", nPersons + " personnes vérifiées", "toutes"),
           entry("sujets", "Sujets", "7 thèmes et leurs angles morts"))),
       el("section", { class: "sect", id: "lire" }, sectHead("Comment lire une vérification"),
         el("ol", { class: "how3" },
@@ -389,14 +377,14 @@ const views = {
   faits() {
     const list = filtered();
     return [intro("Tous les faits vérifiés", "Toutes les déclarations vérifiées, de la plus récente à la plus ancienne.", { stats: [[facts.length, "déclarations vérifiées"], [usedSources.length, "rédactions"]], crew: ["europe", "social", "ecologie"] }),
-      factsTabs("faits"), filtersBar(), summary(list, null, (k) => { const only = state.verdicts.size === 1 && state.verdicts.has(k); state.verdicts = only ? new Set(DEFAULTS.verdicts) : new Set([k]); state.limit = 30; render(); }), factList(list)];
+      filtersBar(), summary(list, null, (k) => { const only = state.verdicts.size === 1 && state.verdicts.has(k); state.verdicts = only ? new Set(DEFAULTS.verdicts) : new Set([k]); state.limit = 30; render(); }), factList(list)];
   },
   personnalites() {
     const q = state.q.trim().toLowerCase();
     const search = el("input", { type: "search", class: "search q", placeholder: state.who === "candidats" ? "Chercher un candidat" : "Chercher une personnalité", value: state.q, "aria-label": "Chercher",
       on: { input: (e) => { state.q = e.target.value; const pos = e.target.selectionStart; render(); const s = document.querySelector("input.search"); s.focus(); s.setSelectionRange(pos, pos); } } });
     const head = [intro(state.who === "candidats" ? "Les candidats 2027 vérifiés par les fact-\u2060checkers" : "Les personnalités vérifiées par les fact-\u2060checkers", "Aucun classement : le nombre de vérifications dépend des choix des rédactions, pas de la sincérité des personnes. L'absence de vérification ne dit rien de l'exactitude des propos."),
-      factsTabs(state.who), search];
+      search];
     if (state.who === "candidats") {
       const count = (pid) => facts.filter((f) => f.person.id === pid);
       // Ordre alphabétique du nom de famille (l'identifiant Votona en est tiré : « lepen », « dupont-aignan »).
@@ -433,7 +421,7 @@ const views = {
         el("span", { class: "c", text: plural(byParty[id].length, "déclaration vérifiée", "déclarations vérifiées") + (cands.length ? " · candidat : " + cands.join(", ") : "") }), miniBar(byParty[id]));
     }))) : null;
     return [intro("Partis", "Parti en vigueur à la date de chaque déclaration, d'après des affiliations publiques et datées. " + plural(unknown, "déclaration n'a", "déclarations n'ont") + " pas encore de parti renseigné et ne " + (unknown > 1 ? "sont comptées" : "est comptée") + " dans aucun parti."),
-      factsTabs("partis"), block("Partis des candidats 2027", ids.filter((id) => candidateParties.has(id))), block("Autres partis", ids.filter((id) => !candidateParties.has(id)))];
+      block("Partis des candidats 2027", ids.filter((id) => candidateParties.has(id))), block("Autres partis", ids.filter((id) => !candidateParties.has(id)))];
   },
   sujets() {
     const scoped = state.scope === "tout" ? facts : facts.filter(inScope2027);
@@ -571,9 +559,9 @@ function siteFooter() {
 }
 
 function render() {
-  const navView = { personne: "faits", personnalites: "faits", parti: "faits", partis: "faits", sujet: "sujets" }[state.view] || state.view;
+  const navView = { personne: "personnalites", parti: "partis", sujet: "sujets" }[state.view] || state.view;
   $("nav").replaceChildren(...TABS.map(([v, l]) => el(staticUrl(v) ? "a" : "button", staticUrl(v) ? { href: staticUrl(v), "aria-current": v === navView ? "page" : null } : { type: "button", "data-go": v, "aria-current": v === navView ? "page" : null },
-    v === "faits" ? ["Faits", el("span", { class: "lg", text: " vérifiés" })] : l)));
+    v === "faits" ? ["Faits", el("span", { class: "lg", text: " vérifiés" })] : v === "personnalites" ? ["Candidats", el("span", { class: "lg", text: " 2027" })] : l)));
   $("btn-faq").setAttribute("aria-current", navView === "methodologie" ? "page" : "false");
   $("app").replaceChildren(...views[state.view](), siteFooter());
   const active = document.querySelector('nav.subnav [aria-current="page"]');

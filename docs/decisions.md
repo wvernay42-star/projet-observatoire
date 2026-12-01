@@ -98,3 +98,8 @@
 - Section « Faits vérifiés » (barre du haut), avec les onglets « Tous les faits », « Candidats 2027 » et « Partis » ; « Personnalités » est la liste complète, atteinte par un bouton depuis « Candidats 2027 ».
 - Les retours en fil d'Ariane reprennent le nom de l'onglet (« ‹ Candidats 2027 », « ‹ Partis », « ‹ Sujets », « ‹ Personnalités »). Les listes déroulantes de filtres gardent « Tous les sujets » / « Tous les partis » (valeur par défaut d'un filtre).
 - Pas de `ClaimReview` sur le site : l'Observatoire ne produit aucun verdict (balisage réservé à l'auteur d'une vérification).
+
+## 2026-12-01 — Navigation de l'Observatoire
+
+- Une seule barre d'onglets : Faits vérifiés (tous les faits, avec filtres), Candidats 2027, Partis, Sujets. Pas d'onglet Accueil : le logo y mène. Plus de sous-onglets. Remplace le vocabulaire « Faits vérifiés + sous-onglets » du 5 novembre.
+- Les personnalités (liste complète) restent atteintes depuis la page Candidats 2027 et la recherche ; l'accueil renvoie vers « Tous les faits ».
