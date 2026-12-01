@@ -510,7 +510,7 @@ def page(site: Site, path: str, title: str, description: str, tab: str, body: st
 <main class="wrap">
 {body}
 <p class="to-top"><a href="#top">↑ Haut de page</a></p>
-<footer class="gfoot">Votona Observatoire ne produit aucun verdict : il reprend celui de la rédaction, avec un lien vers l'article. Version bêta, mise à jour chaque jour ({fr_date(site.generated_at, True)}).
+<footer class="gfoot">Votona Observatoire ne produit aucun verdict : il reprend celui de la rédaction, avec un lien vers l'article. Mise à jour chaque jour ({fr_date(site.generated_at, True)}).
 <div class="flinks"><a href="/methode/">Méthode</a> · <a href="/vous-etes-cite/">Vous êtes cité ?</a> · <a href="/credits-photos/">Crédits photos</a> · <a href="/donnees/facts.csv">Données ouvertes</a> · <a href="/flux.xml">Flux RSS</a> · <a href="{VOTONA}/a-propos/">À propos</a> · <a href="{VOTONA}/mentions-legales/">Mentions légales</a> · <a href="{VOTONA}/confidentialite/">Confidentialité</a> · <a href="{VOTONA}/contact/">Contact</a></div>
 <div class="social">{social_html()}</div>
 </footer>

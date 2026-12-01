@@ -1018,7 +1018,7 @@ function siteFooter() {
   const sep = () => " · ";
   const social = el("div", { class: "social" }); social.innerHTML = SOCIAL_HTML;
   return el("footer", { class: "gfoot" },
-    "Votona Observatoire ne produit aucun verdict : il reprend celui de la rédaction, avec un lien vers l'article. Version bêta, mise à jour chaque jour" + (DATA.generated_at ? " (" + frDate(DATA.generated_at, true) + ")" : "") + ".",
+    "Votona Observatoire ne produit aucun verdict : il reprend celui de la rédaction, avec un lien vers l'article. Mise à jour chaque jour" + (DATA.generated_at ? " (" + frDate(DATA.generated_at, true) + ")" : "") + ".",
     el("div", { class: "flinks" }, el("button", { type: "button", class: "linkish", "data-go": "methodologie" }, "Méthode"), sep(),
       DATA.site ? [el("a", { href: "/vous-etes-cite/" }, "Vous êtes cité ?"), sep()] : null,
       DATA.site ? [el("a", { href: "/donnees/facts.csv" }, "Données ouvertes"), sep(), el("a", { href: "/flux.xml" }, "Flux RSS"), sep()] : null,
