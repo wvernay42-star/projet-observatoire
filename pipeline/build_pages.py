@@ -233,8 +233,8 @@ def fact_row(site: Site, f: dict[str, Any], with_person: bool = True) -> str:
     """Un fait, même présentation partout (et dans l'app, factRow du gabarit) : qui · pastille du verdict, déclaration,
     dates, libellé(s) d'origine de la rédaction, puis étiquettes et liens discrets."""
     who = (f'<div class="who"><a class="linkish" href="{site.person_url[f["person"]["id"]]}">{escape(f["person"]["name"])}</a> '
-           f'<span class="muted">· {escape(party_text(f))} à cette date</span></div>' if with_person
-           else f'<div class="who muted">{escape(party_text(f))} à cette date</div>')
+           f'<span class="muted">· {escape(party_text(f))} à cette date</span>{NEW_BADGE if is_new(site, f) else ""}</div>' if with_person
+           else f'<div class="who muted">{escape(party_text(f))} à cette date{NEW_BADGE if is_new(site, f) else ""}</div>')
     single = len(f["reviews"]) == 1
     verdicts = "".join(
         '<div class="f-src">'
@@ -486,10 +486,19 @@ def page(site: Site, path: str, title: str, description: str, tab: str, body: st
 """
 
 
+def is_new(site: Site, f: dict[str, Any]) -> bool:
+    """Vérification publiée dans les 2 derniers jours (badge « Nouveau »)."""
+    since = (datetime.fromisoformat(site.generated_at[:10]) - timedelta(days=2)).date().isoformat()
+    return (f["review_date"] or "") >= since
+
+
+NEW_BADGE = '<span class="new-badge">Nouveau</span>'
+
+
 def latest_row(site: Site, f: dict[str, Any]) -> str:
     reads = ", ".join(ext(r["url"], r["source_name"]) for r in f["reviews"])
     return (f'<li class="lt"><div class="lt-main"><div class="lt-who"><a class="linkish" href="{site.person_url[f["person"]["id"]]}">{escape(f["person"]["name"])}</a>'
-            f'<span class="muted"> · {escape(party_text(f))}</span></div><p class="lt-claim">« {escape(f["claim_text"] or "")} »</p>'
+            f'<span class="muted"> · {escape(party_text(f))}</span>{NEW_BADGE if is_new(site, f) else ""}</div><p class="lt-claim">« {escape(f["claim_text"] or "")} »</p>'
             f'<div class="lt-meta">{fr_date(f["review_date"])} · selon {reads}</div></div>'
             f'<span class="vpill v-{f["verdict"]}">{LEVEL[f["verdict"]][0]}</span></li>')
 
@@ -509,7 +518,7 @@ def home_prerender(site: Site) -> str:
              f'<div><b>{len(site.facts)}</b><span>déclarations vérifiées</span></div>'
              f'<div><b>{with_facts}/{len(covered)}</b><span>candidats 2027 vérifiés</span></div>'
              f'<div><b>{len(sources)}</b><span>rédactions suivies</span></div>'
-             f'<div><b>{week}</b><span>cette semaine</span></div></section>')
+             f'<a class="strip-link" href="/#faits-semaine"><b>{week}</b><span>cette semaine →</span></a></section>')
     entries = ('<div class="entries">'
                f'<a class="entry" href="/candidats/"><strong>Candidats 2027</strong><span>{with_facts} sur {len(covered)} vérifiés</span><i aria-hidden="true">→</i></a>'
                f'<a class="entry" href="/partis/"><strong>Partis</strong><span>{n_parties} partis, au jour de la déclaration</span><i aria-hidden="true">→</i></a>'

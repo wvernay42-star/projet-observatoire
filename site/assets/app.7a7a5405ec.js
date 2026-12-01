@@ -73,6 +73,7 @@ const frDate = (iso, long) => {
 const plural = (n, one, many) => n + " " + (n > 1 ? many : one);
 const faceOf = (cand, name) => cand && PORTRAIT_URLS[cand.votona_id] ? el("img", { class: "ph", src: PORTRAIT_URLS[cand.votona_id], alt: "", width: 96, height: 96, loading: "lazy" }) : initialsOf(name);
 const initialsOf = (name) => name.split(/[\s-]+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+const isNew = (f) => (f.reviewDate || "") >= shift(2);  // badge « Nouveau » : vérification des 2 derniers jours
 const shift = (days) => { const d = new Date(today + "T12:00:00"); d.setDate(d.getDate() - days); return d.toISOString().slice(0, 10); };
 const toast = (msg) => { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => (t.hidden = true), 2600); };
 const swatch = (k) => el("span", { class: "sw" + (k === "unrated" ? " unrated" : ""), style: k === "unrated" ? null : "background: var(--v-" + k + ")", "aria-hidden": "true" });
@@ -143,6 +144,8 @@ function fromHash() {
   const m = h.match(/^(personne|parti|sujet)-(Q\d+|votona:[a-z0-9-]+|[a-z]+)$/);
   if (m && (m[1] === "personne" ? persons[m[2]] : m[1] === "parti" ? parties[m[2]] : FAMILIES.some(([id]) => id === m[2]))) { state.view = m[1]; state.id = m[2]; }
   else if (h === "candidats") { state.view = "personnalites"; state.who = "candidats"; }
+  // Lien « cette semaine » de l'accueil : vérifications publiées ces 7 derniers jours.
+  else if (h === "faits-semaine") { state.view = "faits"; state.period = "7"; state.dateBy = "review"; }
   // Liens entrants depuis votona.fr : #candidat-<identifiant Votona> (fiche candidat).
   else if (h.startsWith("candidat-") && candidates.some((c) => c.votona_id === h.slice(9))) { state.view = "personne"; state.id = candidates.find((c) => c.votona_id === h.slice(9)).pid; }
   else if (VIEWS.some(([v]) => v === h)) state.view = h;
@@ -270,7 +273,7 @@ function datesLine(f) {
 
 function personLink(f) {
   return el("div", { class: "who" }, el("button", { type: "button", class: "linkish", on: { click: () => go("personne", f.person.id) } }, f.person.name), " ",
-    el("span", { class: "muted", text: "· " + partyText(f) + " à cette date" }));
+    el("span", { class: "muted", text: "· " + partyText(f) + " à cette date" }), isNew(f) ? el("span", { class: "new-badge", text: "Nouveau" }) : null);
 }
 
 // Repères propres à l'Observatoire : recoupement, divergence, sujet et passerelle vers Votona.
@@ -331,7 +334,7 @@ const VERDICT_CLASS = { true: "v-true", mostly_true: "v-mostly_true", half_true:
 function latestRow(f) {
   return el("li", { class: "lt" },
     el("div", { class: "lt-main" },
-      el("div", { class: "lt-who" }, el("button", { type: "button", class: "linkish", on: { click: () => go("personne", f.person.id) } }, f.person.name), el("span", { class: "muted", text: " · " + partyText(f) })),
+      el("div", { class: "lt-who" }, el("button", { type: "button", class: "linkish", on: { click: () => go("personne", f.person.id) } }, f.person.name), el("span", { class: "muted", text: " · " + partyText(f) }), isNew(f) ? el("span", { class: "new-badge", text: "Nouveau" }) : null),
       el("p", { class: "lt-claim", text: "« " + (f.claim_text || "") + " »" }),
       el("div", { class: "lt-meta" }, frDate(f.reviewDate), " · selon ", f.reviews.map((r, i) => [i ? ", " : "", ext(r.url, r.source_name)]))),
     el("span", { class: "vpill " + (VERDICT_CLASS[f.verdict] || "v-unrated"), text: LEVEL[f.verdict].label }));
@@ -362,7 +365,7 @@ const views = {
         el("div", {}, el("b", { text: String(facts.length) }), el("span", { text: "déclarations vérifiées" })),
         el("div", {}, el("b", { text: withFacts + "/" + covered.length }), el("span", { text: "candidats 2027 vérifiés" })),
         el("div", {}, el("b", { text: String(usedSources.length) }), el("span", { text: "rédactions suivies" })),
-        el("div", {}, el("b", { text: String(week) }), el("span", { text: "cette semaine" }))),
+        el("button", { type: "button", class: "strip-link", on: { click: () => openFacts({ period: "7", dateBy: "review" }) } }, el("b", { text: String(week) }), el("span", { text: "cette semaine →" }))),
       el("section", { class: "sect" }, sectHead("Dernières vérifications", el("button", { type: "button", class: "linkish", "data-go": "faits" }, "Tous les faits →")),
         el("ul", { class: "latest" }, latest.map(latestRow))),
       el("section", { class: "sect" }, sectHead("Explorer"),

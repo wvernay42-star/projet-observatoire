@@ -124,6 +124,11 @@ nav.subnav .wrap { padding-right: calc(max(var(--gutter), env(safe-area-inset-ri
 @media (max-width: 640px) { .people a { padding: 9px 0; } .people .pav { width: 32px; height: 32px; } }
 .people .letter[hidden] { display: none; }
 .people small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+.new-badge { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 700; letter-spacing: .02em; vertical-align: 1px; }
+.strip-link { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 0; border-left: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.strip-link:hover { background: var(--accent-soft); }
+.strip-link span { color: var(--accent) !important; font-weight: 600; }
+@media (max-width: 640px) { .strip-link { border-left: 1px solid var(--line); border-top: 1px solid var(--line); } }
 .csum { display: flex; flex-direction: column; gap: 10px; }
 .csum h2 { margin: 0; }
 .csum-bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--off); }

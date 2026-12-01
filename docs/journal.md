@@ -21,6 +21,17 @@ Les décisions durables sont aussi consignées dans [decisions.md](decisions.md)
 | — | Hébergement préprod (`preprod`) / prod (`main`) | ✅ en ligne (26/10) — projet Vercel `votona-observatoire` ; production indexable depuis le 28/10 |
 | — | Liens Votona → Observatoire | ⏳ actifs sur `draft` (test, 26/10) ; `main` sur demande du porteur |
 
+## 2026-12-01 (suite) — Refonte UX en 7 lots (analyse ergonomique du jour)
+
+1. « Tous les faits » : filtres repliés (Sujet, Parti, Personne avec suggestions + « Plus de filtres » ; tout derrière « Filtrer » sur mobile), pastilles de filtres actifs supprimables, « Tout effacer ». Premier fait : 1 936 → 833 px sur mobile.
+2. Résumé des verdicts compact (une barre + une légende cliquable qui filtre la liste) ; faits avant les statistiques sur les fiches, partis (tableau « Par personne » replié) et sujets ; « À propos de cette fiche » en bas (texte, partis, crédit photo).
+3. Recherche globale (personnalités, candidats, partis, sujets) : bouton dans la barre d'onglets, touche « / », index `donnees/recherche.json`, script `web/beta/search.js`.
+4. Fil d'Ariane complet (Accueil › Rubrique › Page), grand logo de l'accueil masqué sur mobile, en-tête resserré sous 400 px.
+5. Un seul composant de fait (pastille de verdict, libellés d'origine, liens discrets) dans les pages fixes et l'app ; pastilles bordées pour le contraste.
+6. Personnalités : index A–Z collant, tri (nom, plus vérifiées, récentes), filtre par parti, liste groupée par lettre ; sous-onglets retirés de cette page.
+7. Badge « Nouveau » (vérification des 2 derniers jours) ; « cette semaine » de l'accueil cliquable (`/#faits-semaine`).
+- Non fait, à décider par le porteur : page propre à chaque fait (partage), « Suivre une personne » (lien au compte Votona). `rating_map.csv` non modifié.
+
 ## 2026-12-01 — « Faits vérifiés » : filtre Périmètre retiré
 
 - À la demande du porteur : le filtre « Périmètre » (Candidats 2027 / Leurs partis / Toute la vie politique) est retiré de « Tous les faits », qui montre désormais toute la vie politique (807 déclarations). Les sous-onglets « Tous les faits / Candidats 2027 / Partis » restent ; « Réinitialiser » revient à toute la vie politique. `rating_map.csv` non modifié.
