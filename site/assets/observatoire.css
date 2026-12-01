@@ -77,6 +77,7 @@ main.wrap { display: flex; flex-direction: column; gap: 20px; padding-block: 28p
   .topbar-actions { gap: 4px; } .icon-btn, .topbar-actions .sister-link { width: 32px; height: 32px; padding: 0; }
 }
 @media (max-width: 350px) { .brand .year { display: none; } }
+@media (max-width: 380px) { .entries { grid-template-columns: 1fr; } }
 nav.subnav { position: relative; }
 .search-btn { position: absolute; top: 50%; transform: translateY(-50%); right: calc(max(0px, (100% - 880px) / 2) + max(var(--gutter), env(safe-area-inset-right, 0px))); display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
 .search-btn:hover { color: var(--accent); border-color: var(--accent); }
@@ -94,6 +95,20 @@ nav.subnav .wrap { padding-right: calc(max(var(--gutter), env(safe-area-inset-ri
 .gs-t { font-weight: 700; }
 .gs-k { font-size: 13px; color: var(--muted); }
 .gs-empty { margin: 0; padding: 16px; color: var(--muted); font-size: 14px; }
+.fact { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin-top: 10px; }
+.facts > .fact:first-child, .facts > details > .fact:first-of-type { margin-top: 0; }
+.f-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.f-head .who { min-width: 0; }
+.f-src { font-size: 13.5px; color: var(--muted); }
+.f-src strong { color: var(--fg); }
+.f-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; margin-top: 2px; }
+.f-links { font-size: 13px; color: var(--muted); }
+.f-links a, .f-links .linkish, .f-links summary { display: inline-block; padding: 8px 2px; font-size: 13px; }
+.f-links .linkish { font-weight: 400; color: var(--muted); }
+.tags .chip { min-height: 30px; padding: 4px 11px; }
+.vpill { border: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+.vpill.v-mostly_true { border-color: #6f9ccd; } .vpill.v-half_true { border-color: #a79f8f; } .vpill.v-mostly_false { border-color: #d98f52; }
+@media (max-width: 560px) { .fact { padding: 14px; } }
 .csum { display: flex; flex-direction: column; gap: 10px; }
 .csum h2 { margin: 0; }
 .csum-bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--off); }
@@ -173,7 +188,7 @@ details.fold[open] > summary::after { content: "▴"; }
 .linkish:hover { text-decoration: underline; }
 
 .facts { display: flex; flex-direction: column; }
-.fact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 260px); gap: 8px 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+
 .fact .right { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; text-align: right; }
 @media (max-width: 640px) { .fact { grid-template-columns: minmax(0, 1fr); } .fact .right { align-items: flex-start; text-align: left; } .bar-row { grid-template-columns: 100px minmax(0, 1fr) 70px; font-size: 14px; } }
 .report { background: var(--accent-soft); border-radius: 14px; padding: 10px 12px; font-size: 13px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -227,7 +242,7 @@ details.fold[open] > summary::after { content: "▴"; }
 .more-facts > summary { cursor: pointer; list-style: none; margin: 14px 0; padding: 12px 16px; text-align: center; font-weight: 700; color: var(--link); border: 1px solid var(--line); border-radius: 14px; min-height: 44px; box-sizing: border-box; }
 .more-facts > summary::-webkit-details-marker { display: none; }
 .more-facts[open] > summary { margin-bottom: 0; }
-.fact .small a, .fact .small .linkish, details.report-d summary { display: inline-block; padding: 10px 2px; }
+
 @media (max-width: 640px) { .fact .small { line-height: 1.2; } }
 details.report-d { display: inline; }
 details.report-d summary { cursor: pointer; color: var(--muted); list-style: none; display: inline; }

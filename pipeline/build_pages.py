@@ -192,12 +192,6 @@ def mini_bar(facts: list[dict[str, Any]]) -> str:
     return f'<div class="mini" role="img" aria-label="{escape(label)}">{spans}</div>'
 
 
-def meter(k: str) -> str:
-    i = LEVEL.get(k, ("", -1))[1]
-    return '<div class="meter" aria-hidden="true">' + "".join(
-        f'<span style="background:var(--v-{k})"></span>' if x == i else "<span></span>" for x in range(5)) + "</div>"
-
-
 def party_label(p: dict[str, Any]) -> str:
     return f"{p['name']} ({p['short_name']})" if p["short_name"] else p["name"]
 
@@ -231,28 +225,31 @@ def fact_chips(f: dict[str, Any]) -> str:
     if f["topics"]:
         t = f["topics"][0]
         chips.append(f'<a class="chip votona" href="{VOTONA}/sujets/{t["slug"]}/" title="{escape(t["label"])}">'
-                     f'Positions des candidats sur Votona</a>')
+                     f'Positions sur Votona</a>')
     return f'<div class="tags">{"".join(chips)}</div>'
 
 
 def fact_row(site: Site, f: dict[str, Any], with_person: bool = True) -> str:
+    """Un fait, même présentation partout (et dans l'app, factRow du gabarit) : qui · pastille du verdict, déclaration,
+    dates, libellé(s) d'origine de la rédaction, puis étiquettes et liens discrets."""
     who = (f'<div class="who"><a class="linkish" href="{site.person_url[f["person"]["id"]]}">{escape(f["person"]["name"])}</a> '
            f'<span class="muted">· {escape(party_text(f))} à cette date</span></div>' if with_person
            else f'<div class="who muted">{escape(party_text(f))} à cette date</div>')
-    reads = " · ".join(ext(r["url"], "Lire sur " + r["source_name"]) for r in f["reviews"])
+    single = len(f["reviews"]) == 1
+    verdicts = "".join(
+        '<div class="f-src">'
+        + ("" if single else f'<strong>{LEVEL.get(r["rating_normalized"], (r["rating_normalized"],))[0]}</strong> — ')
+        + f'« {escape(r["rating_original"] or "sans libellé")} » selon {ext(r["url"], r["source_name"])}</div>'
+        for r in f["reviews"])
     report = (f'<details class="report-d"><summary>Signaler une erreur</summary><div class="report">Écrivez à '
               f'<strong>{CONTACT}</strong> en indiquant la référence <code>{escape(f["id"])}</code>. '
               f'Une attribution contestée à raison est retirée sous 48 h.</div></details>')
-    single = len(f["reviews"]) == 1
-    verdicts = "".join(
-        '<div class="verdict">'
-        + ("" if single else f'<strong>{LEVEL.get(r["rating_normalized"], (r["rating_normalized"],))[0]}</strong> — ')
-        + f'<span class="muted">« {escape(r["rating_original"] or "sans libellé")} » selon {ext(r["url"], r["source_name"])}</span></div>'
-        for r in f["reviews"])
-    return (f'<article class="fact" data-verdict="{f["verdict"]}"><div style="display:flex;flex-direction:column;gap:6px;min-width:0">{who}'
-            f'<p class="claim">« {escape(f["claim_text"] or "")} »</p>{dates_line(f)}{fact_chips(f)}'
-            f'<div class="small">{reads} · {report}</div></div>'
-            f'<div class="right">{meter(f["verdict"])}<strong>{LEVEL[f["verdict"]][0]}</strong>{verdicts}</div></article>')
+    # Plusieurs rédactions : chaque ligne de verdict porte déjà le lien de son article.
+    reads = ext(f["reviews"][0]["url"], "Lire l'article") + " · " if single else ""
+    return (f'<article class="fact" data-verdict="{f["verdict"]}"><div class="f-head">{who}'
+            f'<span class="vpill v-{f["verdict"]}">{LEVEL[f["verdict"]][0]}</span></div>'
+            f'<p class="claim">« {escape(f["claim_text"] or "")} »</p>{dates_line(f)}{verdicts}'
+            f'<div class="f-foot">{fact_chips(f)}<div class="f-links">{reads}{report}</div></div></article>')
 
 
 FACTS_SHOWN = 10  # au-delà, les faits suivants sont repliés (liste longue sur mobile) mais restent dans le HTML

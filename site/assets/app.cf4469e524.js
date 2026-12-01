@@ -249,10 +249,6 @@ function miniBar(list) {
     LEVELS.filter(([k]) => c[k]).map(([k]) => el("span", { class: k === "unrated" ? "unrated" : null, style: "width:" + (c[k] / n) * 100 + "%" + (k === "unrated" ? "" : ";background:var(--v-" + k + ")") })));
 }
 
-function meter(k) {
-  const i = LEVEL[k]?.idx ?? -1;
-  return el("div", { class: "meter", "aria-hidden": "true" }, [0, 1, 2, 3, 4].map((x) => el("span", { style: x === i ? "background:var(--v-" + k + ")" : null })));
-}
 
 function partyText(f) {
   if (f.party.id) return f.party.short_name || f.party.name;
@@ -284,28 +280,24 @@ function factTags(f) {
     f.nSources > 1 ? el("span", { class: "chip multi", text: "Vérifié par " + f.nSources + " rédactions" }) : null,
     f.diverge ? el("span", { class: "chip diverge", title: "Les rédactions ne placent pas cette déclaration au même niveau : chaque verdict est affiché.", text: "Verdicts divergents" }) : null,
     f.family ? el("button", { type: "button", class: "chip", title: "Thème attribué automatiquement, à titre indicatif", on: { click: () => go("sujet", f.family) } }, f.theme) : null,
-    t ? vlink(VOTONA + "/sujets/" + t.slug + "/", "Positions des candidats sur Votona", { class: "chip votona", title: t.label }) : null);
-}
-
-function card(f) {
-  return el("article", { class: "card" }, personLink(f), el("p", { class: "claim", text: "« " + (f.claim_text || "") + " »" }), meter(f.verdict),
-    el("div", { class: "verdict" }, el("strong", { text: LEVEL[f.verdict].label }),
-      el("span", { class: "muted" }, " selon ", f.reviews.map((r, i) => [i ? ", " : "", ext(r.url, r.source_name)]))),
-    datesLine(f), factTags(f));
+    t ? vlink(VOTONA + "/sujets/" + t.slug + "/", "Positions sur Votona", { class: "chip votona", title: t.label }) : null);
 }
 
 function factRow(f, withPerson = true) {
-  const open = state.report === f.id;
-  return el("article", { class: "fact" },
-    el("div", { style: "display:flex;flex-direction:column;gap:6px;min-width:0" },
-      withPerson ? personLink(f) : el("div", { class: "who muted", text: partyText(f) + " à cette date" }),
-      el("p", { class: "claim", text: "« " + (f.claim_text || "") + " »" }),
-      datesLine(f), factTags(f),
-      el("div", { class: "small" }, f.reviews.map((r, i) => [i ? " · " : "", ext(r.url, "Lire sur " + r.source_name)]),
-        " · ", el("button", { type: "button", class: "linkish", style: "font-weight:400;color:var(--muted)", "aria-expanded": String(open), on: { click: () => { state.report = open ? null : f.id; render(); } } }, "Signaler une erreur")),
-      open ? el("div", { class: "report" }, "Écrivez à ", el("strong", { text: DATA.contact }), " en indiquant la référence ", el("code", { text: f.id }), ". Une attribution contestée à raison est retirée sous 48 h.",
-        el("button", { type: "button", class: "btn btn-ghost btn-sm", on: { click: () => copy(DATA.contact + " — référence " + f.id) } }, "Copier l'adresse et la référence")) : null),
-    el("div", { class: "right" }, meter(f.verdict), el("strong", { text: LEVEL[f.verdict].label }), verdictLines(f)));
+  // Même présentation que fact_row de pipeline/build_pages.py : si l'un change, modifier l'autre.
+  const open = state.report === f.id, single = f.reviews.length === 1;
+  return el("article", { class: "fact", "data-verdict": f.verdict },
+    el("div", { class: "f-head" }, withPerson ? personLink(f) : el("div", { class: "who muted", text: partyText(f) + " à cette date" }),
+      el("span", { class: "vpill " + (VERDICT_CLASS[f.verdict] || "v-unrated"), text: LEVEL[f.verdict].label })),
+    el("p", { class: "claim", text: "« " + (f.claim_text || "") + " »" }),
+    datesLine(f),
+    f.reviews.map((r) => el("div", { class: "f-src" }, single ? null : el("strong", { text: (LEVEL[r.rating_normalized]?.label || r.rating_normalized) + " — " }),
+      "« " + (r.rating_original || "sans libellé") + " » selon ", ext(r.url, r.source_name))),
+    el("div", { class: "f-foot" }, factTags(f),
+      el("div", { class: "f-links" }, single ? [ext(f.reviews[0].url, "Lire l'article"), " · "] : null,
+        el("button", { type: "button", class: "linkish", "aria-expanded": String(open), on: { click: () => { state.report = open ? null : f.id; render(); } } }, "Signaler une erreur"))),
+    open ? el("div", { class: "report" }, "Écrivez à ", el("strong", { text: DATA.contact }), " en indiquant la référence ", el("code", { text: f.id }), ". Une attribution contestée à raison est retirée sous 48 h.",
+      el("button", { type: "button", class: "btn btn-ghost btn-sm", on: { click: () => copy(DATA.contact + " — référence " + f.id) } }, "Copier l'adresse et la référence")) : null);
 }
 
 async function copy(text) {
