@@ -50,7 +50,6 @@ header.topbar { display: flex; align-items: center; justify-content: space-betwe
 .brand .name { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .2px; white-space: nowrap; transition: color .15s ease; }
 .brand:hover .name { color: var(--masthead-accent); }
 .brand .year { font-family: var(--mono); font-size: 11px; color: var(--masthead-accent); letter-spacing: .06em; white-space: nowrap; }
-.brand .beta-tag { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: #6b4206; background: #fbecd1; border-radius: 999px; padding: 2px 7px; }
 .topbar-actions { display: flex; align-items: center; gap: 6px; flex: none; }
 .icon-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--masthead-line); background: transparent; color: var(--masthead-ink); display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none; padding: 0; }
 .icon-btn:hover, .icon-btn[aria-current="page"] { color: var(--masthead-accent); border-color: var(--masthead-accent); }
@@ -58,7 +57,6 @@ header.topbar { display: flex; align-items: center; justify-content: space-betwe
 .sister-link { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid var(--masthead-line); color: var(--masthead-ink); font-family: var(--sans); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .sister-link:hover { color: var(--masthead-accent); border-color: var(--masthead-accent); }
 @media (max-width: 480px) { .sister-link { width: 34px; padding: 0; justify-content: center; } .sister-link span { display: none; } }
-@media (max-width: 420px) { .brand .beta-tag { display: none; } }
 /* Onglets : une rangée sous le bandeau, défilante sur mobile. */
 nav.subnav { border-bottom: 1px solid var(--line); background: var(--bg); }
 nav.subnav .wrap { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
@@ -118,6 +116,16 @@ main.wrap { display: flex; flex-direction: column; gap: 20px; padding-block: 28p
 .strip-link:hover { background: var(--accent-soft); }
 .strip-link span { color: var(--accent) !important; font-weight: 600; }
 @media (max-width: 640px) { .strip-link { border-left: 1px solid var(--line); border-top: 1px solid var(--line); } }
+.lcontrols { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
+.lcontrols > * { min-width: 0; }
+.lcontrols .q { margin: 0; width: 100%; box-sizing: border-box; }
+.lcontrols .no-match { grid-column: 1 / -1; }
+.lcontrols .q { grid-row: 1; grid-column: 1; } .lcontrols .lsort { grid-row: 1; grid-column: 2; }
+.lcontrols-end .lsort { grid-column: 1; }
+.lcontrols-end { grid-template-columns: auto; justify-content: end; }
+.lsort { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+.lsort select { min-height: 44px; font: inherit; font-weight: 400; font-size: 14px; padding: 0 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--fg); }
+@media (max-width: 480px) { .lcontrols { grid-template-columns: 1fr; } .lcontrols .lsort { grid-row: 2; grid-column: 1; } .lcontrols-end .lsort { grid-row: 1; } .lcontrols-end { justify-content: stretch; } .lsort select { width: 100%; } }
 .csum { display: flex; flex-direction: column; gap: 10px; }
 .csum h2 { margin: 0; }
 .csum-bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--off); }
@@ -447,7 +455,7 @@ input.q:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 <div class="masthead">
 <header class="topbar">
-  <button class="brand" type="button" data-go="accueil" title="Accueil de l'Observatoire" aria-label="Accueil de Votona Observatoire"><span class="mark"><img src="/*__LOGO__*/" alt="" width="32" height="32"></span><span class="name">Votona</span><span class="year">OBSERVATOIRE</span><span class="beta-tag" title="Version bêta : mise à jour chaque jour, rattachements partisans encore incomplets">BÊTA</span></button>
+  <button class="brand" type="button" data-go="accueil" title="Accueil de l'Observatoire" aria-label="Accueil de Votona Observatoire"><span class="mark"><img src="/*__LOGO__*/" alt="" width="32" height="32"></span><span class="name">Votona</span><span class="year">OBSERVATOIRE</span></button>
   <div class="topbar-actions">
     <a class="sister-link" href="https://votona.fr/" title="Votona : le test présidentielle 2027, quel candidat te correspond ?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="20" height="20" aria-hidden="true"><defs><mask id="vt"><rect x="-10" y="-10" width="120" height="120" fill="#fff"/><path d="M21 50.7L38.6 71.5L81.4 17.7" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></mask><clipPath id="vtc"><circle cx="50" cy="50" r="38.5"/></clipPath></defs><g mask="url(#vt)"><circle cx="50" cy="50" r="45" fill="none" stroke="#463BB1" stroke-width="5.2"/><g clip-path="url(#vtc)" fill="#2A1D62"><rect x="34.3" y="35.3" width="6.4" height="40" rx="3.2"/><rect x="54" y="21" width="6.8" height="80" rx="3.4"/><rect x="68.6" y="35" width="7" height="60" rx="3.5"/></g></g><path d="M21 50.7L38.6 71.5L81.4 17.7" fill="none" stroke="#463BB1" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Le test 2027</span></a>
     <a class="icon-btn" href="https://votona.fr/?screen=account" title="Mon compte (Votona)" aria-label="Mon compte (Votona)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg></a>

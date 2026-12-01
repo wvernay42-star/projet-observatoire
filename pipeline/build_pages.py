@@ -292,7 +292,7 @@ def family_tiles(facts: list[dict[str, Any]], only: list[str] | None = None) -> 
             continue
         sub = [f for f in facts if f["family"] == fid]
         count = plural(len(sub), "déclaration vérifiée", "déclarations vérifiées") if sub else "Aucune vérification"
-        tiles.append(f'<a class="tile theme" style="--th:{THEME[fid][0]}" href="/sujets/{fid}/">{prop_img(fid)}'
+        tiles.append(f'<a class="tile theme" data-n="{len(sub)}" data-last="{newest_date(sub)}" style="--th:{THEME[fid][0]}" href="/sujets/{fid}/">{prop_img(fid)}'
                      f'<span class="t">{escape(label)}</span><span class="c">{count}</span>{mini_bar(sub)}</a>')
     return f'<div class="tiles">{"".join(tiles)}</div>'
 
@@ -399,6 +399,34 @@ PEOPLE_JS = """<script>
 </script>"""
 
 
+SORT_JS = """<script>
+(function(){
+  var sel = document.getElementById("lsort"); if(!sel) return;
+  var lists = [].slice.call(document.querySelectorAll("[data-sortable]")).map(function(box){ return { box: box, orig: [].slice.call(box.children) }; });
+  sel.addEventListener("change", function(){
+    var v = sel.value;
+    lists.forEach(function(l){
+      var items = l.orig.slice();
+      if(v === "n") items.sort(function(a, b){ return (+b.getAttribute("data-n") || 0) - (+a.getAttribute("data-n") || 0); });
+      else if(v === "last") items.sort(function(a, b){ return (b.getAttribute("data-last") || "").localeCompare(a.getAttribute("data-last") || ""); });
+      items.forEach(function(n){ l.box.appendChild(n); });
+    });
+  });
+})();
+</script>"""
+
+
+def sort_box(first: str) -> str:
+    """Liste déroulante de tri des listes (candidats, partis, sujets) : ordre par défaut, plus vérifiés, vérifiés récemment."""
+    return ('<label class="lsort">Trier <select id="lsort">'
+            f'<option value="">{escape(first)}</option><option value="n">Les plus vérifiés</option>'
+            '<option value="last">Vérifiés récemment</option></select></label>')
+
+
+def newest_date(facts: list[dict[str, Any]]) -> str:
+    return max((f["review_date"] or "" for f in facts), default="")[:10]
+
+
 def search_box(placeholder: str, empty: str) -> str:
     return (f'<input id="q" class="q" type="search" placeholder="{escape(placeholder)}" aria-label="{escape(placeholder.rstrip("…"))}">'
             f'<p id="no-match" class="no-match">{escape(empty)}</p>')
@@ -470,7 +498,7 @@ def page(site: Site, path: str, title: str, description: str, tab: str, body: st
 <body>
 <div class="masthead" id="top">
 <header class="topbar">
-  <a class="brand" href="/" title="Accueil de l'Observatoire" aria-label="Accueil de Votona Observatoire"><span class="mark"><img src="/assets/logo-mark.svg" alt="" width="32" height="32"></span><span class="name">Votona</span><span class="year">OBSERVATOIRE</span><span class="beta-tag" title="Version bêta : mise à jour chaque jour, rattachements partisans encore incomplets">BÊTA</span></a>
+  <a class="brand" href="/" title="Accueil de l'Observatoire" aria-label="Accueil de Votona Observatoire"><span class="mark"><img src="/assets/logo-mark.svg" alt="" width="32" height="32"></span><span class="name">Votona</span><span class="year">OBSERVATOIRE</span></a>
   <div class="topbar-actions">
     <a class="sister-link" href="{VOTONA}/" title="Votona : le test présidentielle 2027, quel candidat te correspond ?">{ICON_TEST}<span>Le test 2027</span></a>
     <a class="icon-btn" href="{VOTONA}/?screen=account" title="Mon compte (Votona)" aria-label="Mon compte (Votona)">{ICON_USER}</a>
@@ -694,7 +722,7 @@ def index_pages(site: Site) -> dict[str, str]:
         party = c["votona_party"] + (" · candidature retirée" if c["status"] == "retiré" else "")
         meta = (f'{mini_bar(facts)}<span class="meta">{plural(len(facts), "déclaration vérifiée", "déclarations vérifiées")}</span>'
                 if facts else '<span class="meta">Aucune vérification à ce jour</span>')
-        (items if facts else items_none).append(f'<li data-search="{escape(c["name"] + " " + party)}"{" class=\"out\"" if c["status"] == "retiré" else ""} '
+        (items if facts else items_none).append(f'<li data-search="{escape(c["name"] + " " + party)}" data-n="{len(facts)}" data-last="{newest_date(facts)}"{" class=\"out\"" if c["status"] == "retiré" else ""} '
                      f'style="--cc:{escape(c.get("color") or "#463BB1")}"><a href="{site.person_url[c["pid"]]}">'
                      f'<span class="av" aria-hidden="true">{avatar_inner(site, c["pid"], c["name"])}</span><span class="who">'
                      f'<span class="nm">{escape(c["name"])}</span><span class="party">{escape(party)}</span>{meta}</span></a></li>')
@@ -704,14 +732,14 @@ def index_pages(site: Site) -> dict[str, str]:
                                     intro("Les candidats 2027 vérifiés par les fact-\u2060checkers", PEOPLE_INTRO,
                                           [(len(with_facts), "candidats vérifiés"), (len(scoped), "déclarations vérifiées")],
                                           ("societe", "europe", "defense")),
-                                    search_box("Rechercher un candidat ou un parti…", "Aucun candidat ne correspond à cette recherche."),
-                                    LEGEND, f'<section class="sect"><h2>{plural(len(items), "candidat avec vérification", "candidats avec au moins une vérification")}</h2><ul class="vlist">{"".join(items)}</ul></section>',
+                                    '<div class="lcontrols">' + search_box("Rechercher un candidat ou un parti…", "Aucun candidat ne correspond à cette recherche.") + sort_box("Par nom") + "</div>",
+                                    LEGEND, f'<section class="sect"><h2>{plural(len(items), "candidat avec vérification", "candidats avec au moins une vérification")}</h2><ul class="vlist" data-sortable>{"".join(items)}</ul></section>',
                                     f'<section class="sect"><h2>{plural(len(items_none), "candidat sans vérification à ce jour", "candidats sans vérification à ce jour")}</h2>'
                                     '<p class="small muted" style="margin:0">Les rédactions choisissent ce qu\'elles vérifient : cette absence ne dit rien de l\'exactitude des propos.</p>'
                                     f'<ul class="vlist">{"".join(items_none)}</ul></section>',
                                     f'<a class="btn btn-ghost btn-row" href="/personnalites/">Personnalités vérifiées ({len({f["person"]["id"] for f in site.facts})})</a>',
                                     '<p class="small muted">La même liste que sur Votona. Les vérifications ne comptent jamais dans le classement de Votona : les deux outils sont séparés.</p>',
-                                    SEARCH_JS]), og=og_image("pages", "candidats"))
+                                    SEARCH_JS, SORT_JS]), og=og_image("pages", "candidats"))
     by_person: dict[str, int] = defaultdict(int)
     last_of: dict[str, str] = {}
     party_of: dict[str, str] = {}
@@ -767,10 +795,10 @@ def index_pages(site: Site) -> dict[str, str]:
         tiles = []
         for pid in ids:
             cands = [c["name"] for c in site.candidates if c["party_id"] == pid and c["status"] != "retiré"]
-            tiles.append(f'<a class="tile" data-search="{escape(site.parties[pid] + " " + " ".join(cands))}" href="{site.party_url[pid]}"><span class="t">{escape(site.parties[pid])}</span>'
+            tiles.append(f'<a class="tile" data-search="{escape(site.parties[pid] + " " + " ".join(cands))}" data-n="{len(by_party[pid])}" data-last="{newest_date(by_party[pid])}" href="{site.party_url[pid]}"><span class="t">{escape(site.parties[pid])}</span>'
                          f'<span class="c">{plural(len(by_party[pid]), "déclaration vérifiée", "déclarations vérifiées")}'
                          f'{" · candidat : " + escape(", ".join(cands)) if cands else ""}</span>{mini_bar(by_party[pid])}</a>')
-        return f'<section class="sect"><h2>{title}</h2><div class="tiles">{"".join(tiles)}</div></section>'
+        return f'<section class="sect"><h2>{title}</h2><div class="tiles" data-sortable>{"".join(tiles)}</div></section>'
     ids = sorted(by_party, key=lambda p: site.parties[p])
     cp = site.candidate_parties
     pages["/partis/"] = page(site, "/partis/", "Partis politiques : déclarations vérifiées de leurs membres - Votona Observatoire",
@@ -782,9 +810,9 @@ def index_pages(site: Site) -> dict[str, str]:
                                        + ("sont comptées" if unknown > 1 else "est comptée") + " dans aucun parti.",
                                        [(len(ids), "partis"), (len([p for p in ids if p in cp]), "partis de candidats 2027")],
                                        ("europe", "economie", "social")),
-                                 search_box("Rechercher un parti ou un candidat…", "Aucun parti ne correspond à cette recherche."),
+                                 '<div class="lcontrols">' + search_box("Rechercher un parti ou un candidat…", "Aucun parti ne correspond à cette recherche.") + sort_box("Par nom") + "</div>",
                                  block("Partis des candidats 2027", [p for p in ids if p in cp]),
-                                 block("Autres partis", [p for p in ids if p not in cp]), SEARCH_JS]), og=og_image("pages", "partis"))
+                                 block("Autres partis", [p for p in ids if p not in cp]), SEARCH_JS, SORT_JS]), og=og_image("pages", "partis"))
     blind = [t for t in site.topics if not any(any(x["slug"] == t["slug"] for x in f["topics"]) for f in scoped)]
     pages["/sujets/"] = page(site, "/sujets/", "Sujets : les déclarations politiques vérifiées par thème - Votona Observatoire",
                              "Les déclarations politiques vérifiées, classées selon les 7 familles et les sujets du test présidentielle 2027 de Votona, avec les angles morts.",
@@ -795,12 +823,13 @@ def index_pages(site: Site) -> dict[str, str]:
                                        [(len(site.topics), "sujets suivis"), (7, "thèmes"), (len(site.facts), "déclarations vérifiées")],
                                        ("ecologie", "defense", "economie")),
                                  f'<a class="btn btn-accent" href="{VOTONA}/">{MASCOT}Et toi ? Réponds aux questions et découvre quel candidat te correspond</a>',
-                                 family_tiles(site.facts),
+                                 '<div class="lcontrols lcontrols-end">' + sort_box("Ordre du test Votona") + "</div>",
+                                 family_tiles(site.facts).replace('<div class="tiles">', '<div class="tiles" data-sortable>', 1),
                                  '<section class="sect"><h2>Angles morts</h2>'
                                  f'<p class="muted" style="margin:0">{len(blind)} sujets du test Votona sur {len(site.topics)} n\'ont aucune déclaration vérifiée '
                                  "des candidats 2027 ou de leurs partis. Les candidats en parlent dans leurs programmes, les rédactions ne les ont pas (encore) vérifiés sur ces points.</p>"
                                  '<div class="tags">' + "".join(f'<a class="chip" href="{VOTONA}/sujets/{t["slug"]}/">{escape(t["label"])}</a>' for t in blind)
-                                 + "</div></section>"]), og=og_image("pages", "sujets"))
+                                 + "</div></section>", SORT_JS]), og=og_image("pages", "sujets"))
     return pages
 
 

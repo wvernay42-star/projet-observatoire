@@ -21,6 +21,11 @@ Les décisions durables sont aussi consignées dans [decisions.md](decisions.md)
 | — | Hébergement préprod (`preprod`) / prod (`main`) | ✅ en ligne (26/10) — projet Vercel `votona-observatoire` ; production indexable depuis le 28/10 |
 | — | Liens Votona → Observatoire | ⏳ actifs sur `draft` (test, 26/10) ; `main` sur demande du porteur |
 
+## 2026-12-01 (nuit) — Tri des listes, « BÊTA » retiré de la barre
+
+- Candidats 2027, Partis et Sujets : liste déroulante « Trier » (ordre par défaut : par nom, ou ordre du test Votona pour les sujets ; les plus vérifiés ; vérifiés récemment). Le tri garde la recherche.
+- Pastille « BÊTA » retirée de la barre du haut (pages fixes et app). La mention « Version bêta » du pied de page reste.
+
 ## 2026-12-01 (soir) — Barre d'onglets unique
 
 - À la demande du porteur : plus de sous-onglets. La barre principale devient « Faits vérifiés · Candidats 2027 · Partis · Sujets » (libellés courts sur mobile : Faits, Candidats, Partis, Sujets) ; l'onglet « Accueil » est retiré, le logo mène à l'accueil. Onglet actif : fiche d'un candidat → Candidats 2027 ; fiche d'une autre personnalité et liste des personnalités → Faits vérifiés ; page d'un parti → Partis.
