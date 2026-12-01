@@ -165,6 +165,21 @@ function factsTabs(active) {
       : el("button", { ...attrs, type: "button", on: { click: () => { if (view === "personnalites") { state.who = k; state.q = ""; } go(view); } } }, label);
   }));
 }
+// Filtres de « Tous les faits » : 3 filtres principaux visibles (sujet, parti, personne), le reste sous « Plus de filtres » ;
+// sur mobile, tout est replié derrière « Filtrer ». Les filtres actifs s'affichent en pastilles supprimables.
+function activeFilters() {
+  const periods = { "7": "7 derniers jours", "30": "30 derniers jours", "365": "12 derniers mois", year: "Année " + today.slice(0, 4), custom: "Période personnalisée" };
+  const out = [];
+  if (state.family) out.push([(Object.fromEntries(FAMILIES)[state.family] || state.family), () => (state.family = "")]);
+  if (state.party) out.push([parties[state.party] || state.party, () => (state.party = "")]);
+  if (state.person) out.push([persons[state.person] || state.person, () => (state.person = "")]);
+  if (state.period !== "all") out.push([periods[state.period] || state.period, () => { state.period = "all"; state.from = ""; state.to = ""; }]);
+  if (state.dateBy !== "claim") out.push(["Daté par la vérification", () => (state.dateBy = "claim")]);
+  if (state.source) out.push([sourceNames[state.source] || state.source, () => (state.source = "")]);
+  if (state.multi) out.push(["Plusieurs rédactions", () => (state.multi = false)]);
+  if (state.verdicts.size < LEVELS.length) out.push(["Verdicts : " + LEVELS.filter(([k]) => state.verdicts.has(k)).map(([, l]) => l.toLowerCase()).join(", "), () => (state.verdicts = new Set(DEFAULTS.verdicts))]);
+  return out;
+}
 function filtersBar() {
   const sel = (id, label, value, options, onChange) => el("label", { for: id }, label,
     el("select", { id, on: { change: (e) => { onChange(e.target.value); state.limit = 30; render(); } } },
@@ -173,42 +188,58 @@ function filtersBar() {
     el("label", { for: "f-from" }, "Du", el("input", { type: "date", id: "f-from", value: state.from, on: { change: (e) => { state.from = e.target.value; render(); } } })),
     el("label", { for: "f-to" }, "Au", el("input", { type: "date", id: "f-to", value: state.to, on: { change: (e) => { state.to = e.target.value; render(); } } })),
   ] : [];
-  return el("section", { class: "filters", "aria-label": "Filtres" },
+  const byName = Object.fromEntries(Object.entries(persons).map(([id, n]) => [n.toLowerCase(), id]));
+  const personField = el("label", { for: "f-person" }, "Personne",
+    el("input", { type: "search", id: "f-person", list: "f-person-list", placeholder: "Nom d'une personnalité", autocomplete: "off", value: state.person ? persons[state.person] || "" : "",
+      on: { change: (e) => { const id = byName[e.target.value.trim().toLowerCase()]; state.person = id || ""; state.limit = 30; render(); } } }),
+    el("datalist", { id: "f-person-list" }, Object.values(persons).sort((a, b) => a.localeCompare(b, "fr")).map((n) => el("option", { value: n }))));
+  const active = activeFilters();
+  const more = [
     sel("f-period", "Période", state.period, [["all", "Toute la période"], ["7", "7 derniers jours"], ["30", "30 derniers jours"], ["365", "12 derniers mois"], ["year", "Année " + today.slice(0, 4)], ["custom", "Personnalisée…"]], (v) => (state.period = v)),
     ...custom,
     sel("f-dateby", "Dater par", state.dateBy, [["claim", "Date de la déclaration"], ["review", "Date de la vérification"]], (v) => (state.dateBy = v)),
-    sel("f-family", "Sujet", state.family, [["", "Tous les sujets"], ...FAMILIES], (v) => (state.family = v)),
-    sel("f-party", "Parti", state.party, [["", "Tous les partis"], ...Object.entries(parties).sort((a, b) => a[1].localeCompare(b[1], "fr"))], (v) => (state.party = v)),
-    sel("f-person", "Personne", state.person, [["", "Toutes les personnes"], ...Object.entries(persons).sort((a, b) => a[1].localeCompare(b[1], "fr"))], (v) => (state.person = v)),
     sel("f-source", "Rédaction", state.source, [["", "Toutes les rédactions"], ...usedSources.map((s) => [s, sourceNames[s] || s])], (v) => (state.source = v)),
     el("fieldset", {}, el("legend", { text: "Recoupement" }), el("div", { class: "pills" }, el("button", {
       type: "button", class: "pill", "aria-pressed": String(state.multi), on: { click: () => { state.multi = !state.multi; render(); } },
-    }, "Vérifié par plusieurs rédactions"))),
-    el("fieldset", {}, el("legend", { text: "Verdict" }), el("div", { class: "pills" }, LEVELS.map(([k, l]) => el("button", {
+    }, state.multi ? "✓ " : "", "Vérifié par plusieurs rédactions"))),
+    el("fieldset", { class: "f-verdicts" }, el("legend", { text: "Verdict" }), el("div", { class: "pills" }, LEVELS.map(([k, l]) => el("button", {
       type: "button", class: "pill verdict", "aria-pressed": String(state.verdicts.has(k)),
       on: { click: () => { state.verdicts.has(k) ? state.verdicts.delete(k) : state.verdicts.add(k); render(); } },
     }, swatch(k), l)))),
-    el("button", { type: "button", class: "reset", on: { click: () => { Object.assign(state, DEFAULTS, { verdicts: new Set(DEFAULTS.verdicts) }); render(); } } }, "Réinitialiser"));
+  ];
+  return el("section", { class: "filters2" + (state.filtersOpen ? " open" : ""), "aria-label": "Filtres" },
+    el("button", { type: "button", class: "ftoggle", "aria-expanded": String(!!state.filtersOpen), on: { click: () => { state.filtersOpen = !state.filtersOpen; render(); } } },
+      "Filtrer", active.length ? el("span", { class: "fcount", text: String(active.length) }) : null),
+    el("div", { class: "fpanel" },
+      el("div", { class: "fmain" },
+        sel("f-family", "Sujet", state.family, [["", "Tous les sujets"], ...FAMILIES], (v) => (state.family = v)),
+        sel("f-party", "Parti", state.party, [["", "Tous les partis"], ...Object.entries(parties).sort((a, b) => a[1].localeCompare(b[1], "fr"))], (v) => (state.party = v)),
+        personField,
+        el("button", { type: "button", class: "fmore-btn", "aria-expanded": String(!!state.moreFilters), on: { click: () => { state.moreFilters = !state.moreFilters; render(); } } },
+          state.moreFilters ? "Moins de filtres" : "Plus de filtres")),
+      state.moreFilters ? el("div", { class: "fmore" }, more) : null),
+    active.length ? el("div", { class: "fchips", "aria-label": "Filtres actifs" },
+      active.map(([label, clear]) => el("button", { type: "button", class: "fchip", title: "Retirer ce filtre", on: { click: () => { clear(); state.limit = 30; render(); } } }, label, el("span", { "aria-hidden": "true", text: " ×" }))),
+      el("button", { type: "button", class: "reset", on: { click: () => { Object.assign(state, DEFAULTS, { verdicts: new Set(DEFAULTS.verdicts) }); render(); } } }, "Tout effacer")) : null);
 }
 
 function counts(list) { return Object.fromEntries(LEVELS.map(([k]) => [k, list.filter((f) => f.verdict === k).length])); }
 
-function summary(list, note) {
+function summary(list, note, onPick) {
   const n = list.length, c = counts(list);
   const sources = new Set(list.flatMap((f) => f.reviews.map((r) => r.source_id)));
   const last = list.map((f) => f.reviewDate).filter(Boolean).sort().pop();
   const multi = list.filter((f) => f.nSources > 1).length;
-  return el("section", { class: "summary" },
-    el("div", { class: "bars" },
-      el("div", {}, el("h2", { text: plural(n, "déclaration vérifiée", "déclarations vérifiées") }), el("p", { class: "scope-note", text: SCOPE + " " + (note || "Période : " + periodLabel() + ".") })),
-      el("div", { role: "list", "aria-label": "Répartition par verdict" }, LEVELS.map(([k, l]) => el("div", { class: "bar-row", role: "listitem" },
-        el("span", { class: "lab", text: l }),
-        el("div", { class: "track" }, el("div", { class: "fill" + (k === "unrated" ? " unrated" : ""), style: "width:" + (n ? (c[k] / n) * 100 : 0) + "%" + (k === "unrated" ? "" : ";background:var(--v-" + k + ")") })),
-        el("span", { class: "num" }, String(c[k]), el("span", { class: "muted", text: " · " + (n ? Math.round((c[k] / n) * 100) : 0) + " %" })))))),
-    el("aside", { class: "side" },
-      el("div", {}, el("div", { class: "k", text: "Rédactions" }), el("div", { class: "v", text: String(sources.size) }), el("div", { class: "small muted", text: [...sources].map((s) => sourceNames[s] || s).join(" · ") || "—" })),
-      el("div", {}, el("div", { class: "k", text: "Vérifiées par plusieurs rédactions" }), el("div", { class: "v", text: String(multi) })),
-      el("div", {}, el("div", { class: "k", text: "Vérification la plus récente" }), el("div", { class: "v", style: "font-size:18px", text: last ? frDate(last, true) : "—" }))));
+  const only = (k) => state.verdicts.size === 1 && state.verdicts.has(k);
+  const keys = LEVELS.filter(([k]) => c[k]).map(([k, l]) => el(onPick ? "button" : "span", { class: "csum-k", ...(onPick ? { type: "button", "aria-pressed": String(only(k)), on: { click: () => onPick(k) } } : {}) },
+    swatch(k), l + " ", el("b", { text: String(c[k]) }), el("span", { class: "muted", text: " · " + (n ? Math.round((c[k] / n) * 100) : 0) + " %" })));
+  const meta = plural(sources.size, "rédaction", "rédactions") + " · " + plural(multi, "déclaration recoupée", "déclarations recoupées") + " par plusieurs"
+    + (last ? " · dernière vérification le " + frDate(last, true) : "") + ". " + SCOPE + " " + (note || "Période : " + periodLabel() + ".");
+  return el("section", { class: "csum", "aria-label": "Répartition des verdicts" },
+    el("h2", { text: plural(n, "déclaration vérifiée", "déclarations vérifiées") }),
+    n ? el("div", { class: "csum-bar", "aria-hidden": "true" }, LEVELS.filter(([k]) => c[k]).map(([k]) => el("span", { class: k === "unrated" ? "unrated" : null, style: "width:" + (c[k] / n) * 100 + "%" + (k === "unrated" ? "" : ";background:var(--v-" + k + ")") }))) : null,
+    el("div", { class: "csum-legend" }, keys),
+    el("p", { class: "csum-meta" }, meta, onPick ? el("span", { class: "csum-hint", text: " Touchez un verdict pour filtrer." }) : null));
 }
 
 // Barre de répartition compacte (tuiles) : jamais un score, seulement la répartition des verdicts.
@@ -362,8 +393,8 @@ const views = {
   },
   faits() {
     const list = filtered();
-    return [intro("Tous les faits vérifiés", ["Toutes les déclarations, de la plus récente à la plus ancienne. Les dates en ", el("em", { text: "italique" }), " sont des dates de vérification, faute de date de déclaration."], { stats: [[facts.length, "déclarations vérifiées"], [usedSources.length, "rédactions"]], crew: ["europe", "social", "ecologie"] }),
-      factsTabs("faits"), filtersBar(), summary(list), factList(list)];
+    return [intro("Tous les faits vérifiés", "Toutes les déclarations vérifiées, de la plus récente à la plus ancienne.", { stats: [[facts.length, "déclarations vérifiées"], [usedSources.length, "rédactions"]], crew: ["europe", "social", "ecologie"] }),
+      factsTabs("faits"), filtersBar(), summary(list, null, (k) => { const only = state.verdicts.size === 1 && state.verdicts.has(k); state.verdicts = only ? new Set(DEFAULTS.verdicts) : new Set([k]); state.limit = 30; render(); }), factList(list)];
   },
   personnalites() {
     const q = state.q.trim().toLowerCase();

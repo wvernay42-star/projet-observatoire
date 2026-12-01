@@ -164,23 +164,24 @@ def counts(facts: list[dict[str, Any]]) -> dict[str, int]:
     return {k: sum(f["verdict"] == k for f in facts) for k, _, _ in LEVELS}
 
 
-def summary(site: Site, facts: list[dict[str, Any]], note: str) -> str:
+def compact_summary(site: Site, facts: list[dict[str, Any]], note: str = "") -> str:
+    """Répartition des verdicts en une barre + une légende ; toucher un niveau filtre la liste des faits (FILTER_JS)."""
     n, c = len(facts), counts(facts)
-    sources = sorted({r["source_id"] for f in facts for r in f["reviews"]}, key=lambda s: site.sources.get(s, s))
+    segs = "".join(
+        f'<span class="{"unrated" if k == "unrated" else ""}" style="width:{c[k] / n * 100:.2f}%{"" if k == "unrated" else f";background:var(--v-{k})"}"></span>'
+        for k, _, _ in LEVELS if c[k])
+    keys = "".join(
+        f'<button type="button" class="csum-k" data-v="{k}" aria-pressed="false"><span class="sw{" unrated" if k == "unrated" else ""}"'
+        f'{"" if k == "unrated" else f" style=\"background:var(--v-{k})\""} aria-hidden="true"></span>{label} <b>{c[k]}</b>'
+        f'<span class="muted"> · {round(c[k] / n * 100)} %</span></button>' for k, label, _ in LEVELS if c[k])
+    sources = {r["source_id"] for f in facts for r in f["reviews"]}
+    multi = sum(f["n_sources"] > 1 for f in facts)
     last = max((f["review_date"] or "" for f in facts), default="")
-    rows = "".join(
-        f'<div class="bar-row" role="listitem"><span class="lab">{label}</span><div class="track"><div class="fill'
-        f'{" unrated" if k == "unrated" else ""}" style="width:{(c[k] / n * 100) if n else 0:.1f}%'
-        f'{"" if k == "unrated" else f";background:var(--v-{k})"}"></div></div><span class="num">{c[k]}'
-        f'<span class="muted"> · {round(c[k] / n * 100) if n else 0} %</span></span></div>' for k, label, _ in LEVELS)
-    return (f'<section class="summary"><div class="bars"><div><h2>{plural(n, "déclaration vérifiée", "déclarations vérifiées")}</h2>'
-            f'<p class="scope-note">{escape(SCOPE + " " + note)}</p></div>'
-            f'<div role="list" aria-label="Répartition par verdict">{rows}</div></div>'
-            f'<aside class="side"><div><div class="k">Rédactions</div><div class="v">{len(sources)}</div>'
-            f'<div class="small muted">{escape(" · ".join(site.sources.get(s, s) for s in sources)) or "—"}</div></div>'
-            f'<div><div class="k">Vérifiées par plusieurs rédactions</div><div class="v">{sum(f["n_sources"] > 1 for f in facts)}</div></div>'
-            f'<div><div class="k">Vérification la plus récente</div><div class="v" style="font-size:18px">{fr_date(last, True) if last else "—"}</div></div>'
-            f'</aside></section>')
+    meta = (f'{plural(len(sources), "rédaction", "rédactions")} · {plural(multi, "déclaration recoupée", "déclarations recoupées")} par plusieurs'
+            + (f" · dernière vérification le {fr_date(last, True)}" if last else "") + f". {SCOPE} {note}").strip()
+    return (f'<section class="csum" aria-label="Répartition des verdicts"><h2 class="sr-h">Répartition des verdicts</h2>'
+            f'<div class="csum-bar" aria-hidden="true">{segs}</div><div class="csum-legend">{keys}</div>'
+            f'<p class="csum-meta">{escape(meta)} <span class="csum-hint">Touchez un verdict pour filtrer les faits.</span></p></section>')
 
 
 def mini_bar(facts: list[dict[str, Any]]) -> str:
@@ -259,33 +260,28 @@ FACTS_SHOWN = 10  # au-delà, les faits suivants sont repliés (liste longue sur
 
 FILTER_JS = """<script>
 (function(){
-  var sel = document.getElementById("fact-filter"); if(!sel) return;
-  var box = sel.closest(".facts"), more = box.querySelector("details.more-facts");
-  sel.addEventListener("change", function(){
-    var v = sel.value;
+  var box = document.querySelector(".facts"); if(!box) return;
+  var more = box.querySelector("details.more-facts"), keys = [].slice.call(document.querySelectorAll(".csum-k[data-v]"));
+  function apply(v){
     box.querySelectorAll("article.fact").forEach(function(a){ a.hidden = !!v && a.getAttribute("data-verdict") !== v; });
     if(more){ if(v) more.open = true; more.querySelector("summary").hidden = !!v; }
-  });
+    keys.forEach(function(k){ k.setAttribute("aria-pressed", String(k.getAttribute("data-v") === v)); });
+  }
+  keys.forEach(function(k){ k.addEventListener("click", function(){ apply(k.getAttribute("aria-pressed") === "true" ? "" : k.getAttribute("data-v")); }); });
 })();
 </script>"""
 
 
 def fact_list(site: Site, facts: list[dict[str, Any]], with_person: bool = True, limit: int | None = None) -> str:
     rows = [fact_row(site, f, with_person) for f in facts]
-    flt = ""
     if limit and len(rows) > limit + 2:
         rest = len(rows) - limit
         body = ("".join(rows[:limit]) + f'<details class="more-facts"><summary>Voir les {rest} autres faits</summary>'
                 + "".join(rows[limit:]) + "</details>")
-        c = counts(facts)
-        opts = '<option value="">Tous les verdicts</option>' + "".join(
-            f'<option value="{k}">{label} ({c[k]})</option>' for k, label, _ in LEVELS if c[k])
-        flt = (f'<div class="fact-filter-bar"><label for="fact-filter">Filtrer par verdict</label>'
-               f'<select id="fact-filter">{opts}</select></div>')
     else:
         body = "".join(rows)
-    return (f'<section class="facts">{flt}{body or "<p class=\"muted\">Aucune déclaration vérifiée.</p>"}</section>'
-            + (FILTER_JS if flt else ""))
+    return (f'<section class="facts">{body or "<p class=\"muted\">Aucune déclaration vérifiée.</p>"}</section>'
+            + (FILTER_JS if rows else ""))
 
 
 def prop_img(fid: str, cls: str = "prop") -> str:
@@ -545,14 +541,15 @@ def person_page(site: Site, pid: str) -> tuple[str, str, bool]:
              f'<div class="cand-header" style="--cc:{color}"><div class="cand-avatar{" has-ph" if site.portrait_key(pid) else ""}" aria-hidden="true">{avatar_inner(site, pid, name, 168)}</div>'
              f'<div class="cand-id"><h1>{escape(name)}</h1><p class="party">{escape(party)}</p><p class="cand-stat">{stat}</p></div>'
              f'<div class="hero-props" aria-hidden="true">{props}</div></div>',
-             photo_credit(site, pid),
-             f'<p class="intro-p">Déclarations de {escape(name)} vérifiées par les rédactions françaises de fact-checking, avec le verdict '
-             f"de chaque rédaction, son libellé d'origine et le lien vers l'article. {escape(SCOPE)}</p>",
-             f'<p class="src-line">{escape(party_line)}{wiki}</p>']
-    if cand:
-        parts.append(f'<a class="btn btn-accent" href="{escape(cand["votona_url"])}">{MASCOT}Ses positions sur Votona, sujet par sujet</a>')
+             ]
+    about = (f'<section class="sect about-card"><h2>À propos de cette fiche</h2><p class="intro-p">Déclarations de {escape(name)} vérifiées par les '
+             "rédactions françaises de fact-checking, avec le verdict de chaque rédaction, son libellé d'origine et le lien vers l'article.</p>"
+             f'<p class="src-line">{escape(party_line)}{wiki}</p>{photo_credit(site, pid)}</section>')
+    votona_cta = (f'<a class="btn btn-ghost btn-row" href="{escape(cand["votona_url"])}">Ses positions sur Votona, sujet par sujet</a>' if cand else "")
     if facts:
-        parts.append(summary(site, facts, "Toute la période."))
+        parts.append(compact_summary(site, facts))
+        parts.append(f'<section class="sect"><h2>Les {len(facts)} faits</h2>{fact_list(site, facts, False, limit=FACTS_SHOWN)}</section>')
+        parts.append(votona_cta)
         present = [fid for fid, n in fams if n]
         if present:
             parts.append(f'<section class="sect"><h2>Ses sujets vérifiés</h2>{family_tiles(facts, present)}</section>')
@@ -569,10 +566,11 @@ def person_page(site: Site, pid: str) -> tuple[str, str, bool]:
                 for f in facts if f["claim_date"])
             parts.append(f'<section aria-label="Frise des vérifications" class="sect"><h2>Dans le temps</h2><div class="timeline">{dots}</div>'
                          f'<div class="axis"><span>{fr_date(dated[0])}</span><span>{fr_date(dated[-1])}</span></div></section>')
-        parts.append(f'<section class="sect"><h2>Les {len(facts)} faits</h2>{fact_list(site, facts, False, limit=FACTS_SHOWN)}</section>')
     else:
         parts.append('<p class="notice">Aucune vérification publiée à ce jour par les rédactions suivies. Cela ne dit rien de '
                      "l'exactitude de ses propos : les rédactions choisissent ce qu'elles vérifient.</p>")
+        parts.append(votona_cta)
+    parts.append(about)
     parts.append(GUIDE_LINKS)
     n = len(facts)
     title = f"{name} : déclarations vérifiées par les fact-checkers - Votona Observatoire"
@@ -605,10 +603,10 @@ def party_page(site: Site, party_id: str) -> tuple[str, str]:
                     "rédactions et des affiliations connues : elle ne représente pas l'ensemble du parti.",
               [(len(facts), "déclarations vérifiées" if len(facts) > 1 else "déclaration vérifiée"),
                (len(by_person), "personnes" if len(by_person) > 1 else "personne")], kicker="Parti"),
-        cand_note, summary(site, facts, "Toute la période."),
-        f'<section class="sect"><h2>Par personne</h2><div class="table-box"><table class="plain"><thead><tr>{head}</tr></thead>'
-        f"<tbody>{rows}</tbody></table></div></section>",
-        f'<section class="sect"><h2>Les {len(facts)} faits</h2>{fact_list(site, facts, limit=FACTS_SHOWN)}</section>'])
+        cand_note, compact_summary(site, facts),
+        f'<section class="sect"><h2>Les {len(facts)} faits</h2>{fact_list(site, facts, limit=FACTS_SHOWN)}</section>',
+        f'<details class="sect fold"><summary><h2>Par personne ({len(by_person)})</h2></summary><div class="table-box"><table class="plain"><thead><tr>{head}</tr></thead>'
+        f"<tbody>{rows}</tbody></table></div></details>"])
     title = f"{name} : déclarations vérifiées de ses membres - Votona Observatoire"
     desc = (f"{plural(len(facts), 'déclaration', 'déclarations')} de membres de {name}, vérifiée{'s' if len(facts) > 1 else ''} par "
             "les rédactions françaises de fact-checking, avec le parti à la date de chaque déclaration.")
@@ -630,9 +628,9 @@ def family_page(site: Site, fid: str) -> tuple[str, str]:
         theme_hero(fid, label, f"Thème attribué automatiquement, à titre indicatif. {len(scoped)} de ces déclarations viennent "
                                "des candidats 2027 ou de leurs partis.",
                    "Sujet · " + plural(len(facts), "déclaration vérifiée", "déclarations vérifiées")),
-        summary(site, facts, "Toute la vie politique, toute la période."),
-        f'<section class="sect"><h2>Les sujets du test Votona</h2><div class="topics">{topic_rows}</div></section>',
-        f'<section class="sect"><h2>Les {len(facts)} faits</h2>{fact_list(site, facts, limit=FACTS_SHOWN)}</section>'])
+        compact_summary(site, facts, "Toute la vie politique."),
+        f'<section class="sect"><h2>Les {len(facts)} faits</h2>{fact_list(site, facts, limit=FACTS_SHOWN)}</section>',
+        f'<section class="sect"><h2>Les sujets du test Votona</h2><div class="topics">{topic_rows}</div></section>'])
     title = f"{label} : les déclarations politiques vérifiées - Votona Observatoire"
     desc = (f"{label} : {plural(len(facts), 'déclaration politique vérifiée', 'déclarations politiques vérifiées')} par les rédactions "
             "françaises de fact-checking, reliées aux sujets du test présidentielle 2027 de Votona.")

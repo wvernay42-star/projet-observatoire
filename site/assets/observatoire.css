@@ -66,6 +66,45 @@ nav.subnav [aria-current="page"] { color: var(--accent); border-bottom-color: va
 @media (max-width: 480px) { nav.subnav button, nav.subnav a { padding: 12px 8px 9px; font-size: 14px; } nav.subnav .wrap > :first-child { margin-left: -8px; } nav.subnav .lg { display: none; } }
 
 main.wrap { display: flex; flex-direction: column; gap: 20px; padding-block: 28px 48px; } /* espacements de votona.fr */
+.csum { display: flex; flex-direction: column; gap: 10px; }
+.csum h2 { margin: 0; }
+.csum-bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--off); }
+.csum-bar span { display: block; height: 100%; }
+.csum-bar span.unrated { background: repeating-linear-gradient(45deg, var(--surface) 0 3px, var(--hatch) 3px 5px); }
+.csum-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.csum-k { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; font-size: 13px; }
+button.csum-k { cursor: pointer; }
+button.csum-k:hover { border-color: var(--accent); }
+.csum-k[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); font-weight: 700; }
+.csum-meta { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.csum-hint { color: var(--faint); }
+details.fold > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary h2 { margin: 0; }
+details.fold > summary::after { content: "▾"; color: var(--accent); font-weight: 800; }
+details.fold[open] > summary::after { content: "▴"; }
+.about-card { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.about-card h2 { font-size: 17px; margin: 0 0 6px; }
+.filters2 { display: flex; flex-direction: column; gap: 10px; }
+.filters2 label, .filters2 fieldset { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; border: 0; padding: 0; margin: 0; min-width: 0; }
+.filters2 select, .filters2 input[type="search"], .filters2 input[type="date"] { min-height: 44px; font: inherit; font-weight: 400; font-size: 14px; padding: 0 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--fg); box-sizing: border-box; }
+.fpanel { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.fmain { display: grid; grid-template-columns: 1fr 1fr 1.3fr auto; gap: 12px; align-items: end; }
+.fmain select, .fmain input { width: 100%; }
+.fmore { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; padding-top: 12px; border-top: 1px solid var(--line); }
+.fmore .f-verdicts { flex-basis: 100%; }
+.fmore-btn, .ftoggle { min-height: 44px; padding: 0 16px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); background: var(--surface); color: var(--accent); font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; white-space: nowrap; }
+.ftoggle { display: none; align-self: flex-start; gap: 8px; align-items: center; }
+.fcount { display: inline-flex; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--accent); color: var(--accent-ink); font-size: 12px; align-items: center; justify-content: center; }
+.fchips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fchip { min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--fg); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.fchip span { color: var(--accent); font-weight: 800; }
+.pill.verdict[aria-pressed="true"]::after { content: " ✓"; font-weight: 800; color: var(--accent); }
+@media (max-width: 760px) {
+  .ftoggle { display: inline-flex; }
+  .filters2:not(.open) .fpanel { display: none; }
+  .fmain { grid-template-columns: 1fr; }
+}
 .filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .filters label, .filters fieldset { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; border: 0; padding: 0; margin: 0; min-width: 0; }
 .filters select, .filters input[type="search"], .filters input[type="date"] { min-height: 44px; font: inherit; font-weight: 400; font-size: 14px; padding: 0 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--fg); max-width: 100%; }
