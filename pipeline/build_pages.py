@@ -369,6 +369,34 @@ SEARCH_JS = """<script>
 </script>"""
 
 
+PEOPLE_JS = """<script>
+(function(){
+  var box = document.getElementById("people"); if(!box) return;
+  var q = document.getElementById("pq"), sortSel = document.getElementById("psort"), partySel = document.getElementById("pparty"), az = document.querySelector(".az");
+  var items = [].slice.call(box.querySelectorAll("a[data-search]")), heads = [].slice.call(box.querySelectorAll("h3.letter"));
+  var original = [].slice.call(box.children), count = document.getElementById("pcount"), none = document.getElementById("no-match");
+  var norm = function(s){ return s.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, ""); };
+  function update(){
+    var term = norm(q.value.trim()), party = partySel.value, sort = sortSel.value, visible = 0;
+    items.forEach(function(el){ var ok = (!term || norm(el.getAttribute("data-search")).indexOf(term) !== -1) && (!party || el.getAttribute("data-party") === party); el.hidden = !ok; if(ok) visible++; });
+    if(sort === "alpha"){
+      original.forEach(function(n){ box.appendChild(n); });
+      heads.forEach(function(h){ var n = h.nextElementSibling, any = false; while(n && n.tagName !== "H3"){ if(!n.hidden) any = true; n = n.nextElementSibling; } h.hidden = !any; });
+    } else {
+      heads.forEach(function(h){ h.hidden = true; });
+      items.slice().sort(function(a, b){ return sort === "n" ? b.getAttribute("data-n") - a.getAttribute("data-n") : b.getAttribute("data-last").localeCompare(a.getAttribute("data-last")); })
+        .forEach(function(n){ box.appendChild(n); });
+    }
+    box.classList.toggle("grouped", sort === "alpha");
+    az.hidden = sort !== "alpha" || !!term || !!party;
+    count.textContent = visible + (visible > 1 ? " personnalités" : " personnalité") + (term || party ? " correspondant à la recherche." : " avec au moins une vérification.");
+    none.style.display = visible ? "none" : "block";
+  }
+  [q, sortSel, partySel].forEach(function(el){ el.addEventListener(el === q ? "input" : "change", update); });
+})();
+</script>"""
+
+
 def search_box(placeholder: str, empty: str) -> str:
     return (f'<input id="q" class="q" type="search" placeholder="{escape(placeholder)}" aria-label="{escape(placeholder.rstrip("…"))}">'
             f'<p id="no-match" class="no-match">{escape(empty)}</p>')
@@ -702,21 +730,48 @@ def index_pages(site: Site) -> dict[str, str]:
                                     '<p class="small muted">La même liste que sur Votona. Les vérifications ne comptent jamais dans le classement de Votona : les deux outils sont séparés.</p>',
                                     SEARCH_JS]), og=og_image("pages", "candidats"))
     by_person: dict[str, int] = defaultdict(int)
-    for f in site.facts:
-        by_person[f["person"]["id"]] += 1
-    links = "".join(f'<a data-search="{escape(site.persons[pid])}" href="{site.person_url[pid]}"><span class="n1"><span class="pav{" has-ph" if site.portrait_key(pid) else ""}" aria-hidden="true">{avatar_inner(site, pid, site.persons[pid], 68)}</span><span>{escape(site.persons[pid])}{" · 2027" if pid in site.candidate_by_pid else ""}</span></span>'
-                    f'<span class="n2">{n} vérif.</span></a>' for pid, n in sorted(by_person.items(), key=lambda x: site.persons[x[0]]))
+    last_of: dict[str, str] = {}
+    party_of: dict[str, str] = {}
+    for f in sorted(site.facts, key=lambda f: f["review_date"] or ""):
+        pid = f["person"]["id"]
+        by_person[pid] += 1
+        last_of[pid] = f["review_date"] or ""
+        if f["party"]["id"]:
+            party_of[pid] = f["party"]["id"]
+    def initial(name: str) -> str:
+        c = unidecode(name)[:1].upper()
+        return c if c.isalpha() else "#"
+    order = sorted(by_person, key=lambda pid: unidecode(site.persons[pid]).lower())
+    groups: dict[str, list[str]] = {}
+    for pid in order:
+        groups.setdefault(initial(site.persons[pid]), []).append(pid)
+    def person_item(pid: str) -> str:
+        party = site.parties.get(party_of.get(pid, ""), "")
+        return (f'<a data-search="{escape(site.persons[pid] + " " + party)}" data-n="{by_person[pid]}" data-last="{last_of.get(pid, "")}" '
+                f'data-party="{escape(party_of.get(pid, ""))}" href="{site.person_url[pid]}"><span class="n1"><span class="pav{" has-ph" if site.portrait_key(pid) else ""}" aria-hidden="true">'
+                f'{avatar_inner(site, pid, site.persons[pid], 68)}</span><span>{escape(site.persons[pid])}{" · 2027" if pid in site.candidate_by_pid else ""}'
+                f'{f"<small>{escape(party)}</small>" if party else ""}</span></span><span class="n2">{by_person[pid]} vérif.</span></a>')
+    letters = "".join(f'<a href="#lettre-{L}">{L}</a>' if L in groups else f'<span>{L}</span>' for L in "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+    used_parties = sorted({party_of[p] for p in party_of if p in by_person}, key=lambda x: site.parties.get(x, x))
+    controls = ('<div class="pcontrols"><input id="pq" class="q" type="search" placeholder="Rechercher une personnalité ou un parti…" aria-label="Rechercher une personnalité">'
+                '<label>Trier <select id="psort"><option value="alpha">Par nom</option><option value="n">Les plus vérifiées</option><option value="last">Vérifiées récemment</option></select></label>'
+                '<label>Parti <select id="pparty"><option value="">Tous les partis</option>'
+                + "".join(f'<option value="{escape(x)}">{escape(site.parties.get(x, x))}</option>' for x in used_parties)
+                + '</select></label></div>')
+    body_groups = "".join(f'<h3 class="letter" id="lettre-{L}">{L}</h3>' + "".join(person_item(pid) for pid in pids) for L, pids in groups.items())
     pages["/personnalites/"] = page(site, "/personnalites/", "Personnalités politiques : déclarations vérifiées - Votona Observatoire",
                                     "Toutes les personnalités politiques françaises dont une déclaration a été vérifiée par les rédactions de fact-checking.",
                                     "faits", "\n".join([
+                                        trail(("/", "Accueil"), ("/candidats/", "Candidats 2027"), (None, "Personnalités")),
                                         intro("Les personnalités vérifiées par les fact-\u2060checkers", PEOPLE_INTRO,
                                               [(len(by_person), "personnalités"), (len(site.facts), "déclarations vérifiées")],
                                               ("economie", "securite", "ecologie")),
-                                        trail(("/", "Accueil"), ("/candidats/", "Candidats 2027"), (None, "Personnalités")),
-                                        facts_tabs("toutes"),
-                                        search_box("Rechercher une personnalité…", "Aucune personnalité ne correspond à cette recherche."),
-                                        f'<h2 class="sr-h">Liste alphabétique</h2><p class="small muted" style="margin:0">{plural(len(by_person), "personnalité", "personnalités")} avec au moins une vérification, par ordre alphabétique.</p>',
-                                        f'<div class="people">{links}</div>', SEARCH_JS]), og=og_image("pages", "personnalites"))
+                                        controls,
+                                        f'<nav class="az" aria-label="Aller à la lettre">{letters}</nav>',
+                                        f'<h2 class="sr-h">Liste des personnalités</h2><p class="small muted pcount" style="margin:0" id="pcount">{plural(len(by_person), "personnalité", "personnalités")} avec au moins une vérification.</p>',
+                                        f'<div class="people grouped" id="people">{body_groups}</div>',
+                                        '<p id="no-match" class="no-match">Aucune personnalité ne correspond à cette recherche.</p>', PEOPLE_JS]),
+                                    og=og_image("pages", "personnalites"))
     by_party: dict[str, list] = defaultdict(list)
     for f in site.facts:
         if f["party"]["id"]:

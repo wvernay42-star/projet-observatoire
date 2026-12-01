@@ -113,6 +113,21 @@ nav.subnav .wrap { padding-right: calc(max(var(--gutter), env(safe-area-inset-ri
 .vpill { border: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
 .vpill.v-mostly_true { border-color: #6f9ccd; } .vpill.v-half_true { border-color: #a79f8f; } .vpill.v-mostly_false { border-color: #d98f52; }
 @media (max-width: 560px) { .fact { padding: 14px; } }
+.pcontrols { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: end; }
+.pcontrols label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+.pcontrols select { min-height: 44px; font: inherit; font-weight: 400; font-size: 14px; padding: 0 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--fg); }
+.pcontrols .q { margin: 0; }
+@media (max-width: 640px) { .pcontrols { grid-template-columns: 1fr 1fr; } .pcontrols .q { grid-column: 1 / -1; } }
+.az { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 2px; padding: 6px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+.az::-webkit-scrollbar { display: none; }
+.az a, .az span { flex: none; }
+.az a, .az span { min-width: 30px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 13px; font-weight: 700; }
+.az a { color: var(--accent); text-decoration: none; } .az a:hover { background: var(--accent-soft); }
+.az span { color: var(--faint); font-weight: 400; }
+.people.grouped .letter { grid-column: 1 / -1; margin: 18px 0 2px; font-size: 18px; color: var(--accent); scroll-margin-top: 56px; }
+@media (max-width: 640px) { .people a { padding: 9px 0; } .people .pav { width: 32px; height: 32px; } }
+.people .letter[hidden] { display: none; }
+.people small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
 .csum { display: flex; flex-direction: column; gap: 10px; }
 .csum h2 { margin: 0; }
 .csum-bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--off); }
