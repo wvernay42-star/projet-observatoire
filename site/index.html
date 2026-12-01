@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="Votona Observatoire - dernières vérifications" href="/flux.xml">
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/assets/search.js?v=1"></script>
 <style>:root{color-scheme:light}body{margin:0;padding:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Votona Observatoire - les déclarations vérifiées</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +93,34 @@ nav.subnav [aria-current="page"] { color: var(--accent); border-bottom-color: va
 @media (max-width: 480px) { nav.subnav button, nav.subnav a { padding: 12px 8px 9px; font-size: 14px; } nav.subnav .wrap > :first-child { margin-left: -8px; } nav.subnav .lg { display: none; } }
 
 main.wrap { display: flex; flex-direction: column; gap: 20px; padding-block: 28px 48px; } /* espacements de votona.fr */
+.trail { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13.5px; color: var(--muted); margin: 0 0 4px; }
+.trail a { color: var(--muted); font-weight: 600; text-decoration: none; padding: 8px 0; }
+.trail a:hover { color: var(--accent); text-decoration: underline; }
+.trail .sep { color: var(--faint); }
+.trail [aria-current] { color: var(--fg); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60vw; }
+@media (max-width: 640px) { .home-logo { display: none; } }
+@media (max-width: 400px) {
+  .brand { gap: 6px; } .brand .mark { width: 32px; height: 28px; } .brand .name { font-size: 16px; } .brand .year { font-size: 10px; letter-spacing: .03em; }
+  .topbar-actions { gap: 4px; } .icon-btn, .topbar-actions .sister-link { width: 32px; height: 32px; padding: 0; }
+}
+@media (max-width: 350px) { .brand .year { display: none; } }
+nav.subnav { position: relative; }
+.search-btn { position: absolute; top: 50%; transform: translateY(-50%); right: calc(max(0px, (100% - 880px) / 2) + max(var(--gutter), env(safe-area-inset-right, 0px))); display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.search-btn:hover { color: var(--accent); border-color: var(--accent); }
+nav.subnav .wrap { padding-right: calc(max(var(--gutter), env(safe-area-inset-right, 0px)) + 130px); }
+@media (max-width: 520px) { .search-btn span { display: none; } .search-btn { width: 40px; height: 40px; padding: 0; justify-content: center; } nav.subnav .wrap { padding-right: calc(var(--gutter) + 48px); } }
+.gsearch { width: min(640px, calc(100vw - 24px)); max-height: min(80vh, 640px); margin: 8vh auto auto; padding: 0; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); color: var(--fg); box-shadow: 0 24px 60px rgba(20,16,50,.28); }
+.gsearch::backdrop { background: rgba(20,16,50,.45); }
+.gs-box { display: flex; flex-direction: column; max-height: inherit; }
+.gs-row { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.gs-input { flex: 1; min-width: 0; min-height: 44px; border: 0; outline: 0; background: transparent; color: var(--fg); font: inherit; font-size: 17px; }
+.gs-close { min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+.gs-results { list-style: none; margin: 0; padding: 6px; overflow-y: auto; }
+.gs-results a { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; color: var(--fg); text-decoration: none; }
+.gs-results a:hover, .gs-results a.on { background: var(--accent-soft); }
+.gs-t { font-weight: 700; }
+.gs-k { font-size: 13px; color: var(--muted); }
+.gs-empty { margin: 0; padding: 16px; color: var(--muted); font-size: 14px; }
 .csum { display: flex; flex-direction: column; gap: 10px; }
 .csum h2 { margin: 0; }
 .csum-bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--off); }

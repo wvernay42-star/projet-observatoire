@@ -348,10 +348,10 @@ def theme_hero(fid: str, title: str, text: str, kicker: str) -> str:
             f'<h1>{escape(title)}</h1><p>{escape(text)}</p>{char}</section>')
 
 
-def crumbs(left: tuple[str, str], right: tuple[str, str] | None = None) -> str:
-    """Fil d'Ariane de votona.fr : « ‹ Tous les … » à gauche, raccourci « … › » à droite."""
-    return (f'<nav class="crumbs" aria-label="Fil d\'Ariane"><a href="{left[0]}">‹ {escape(left[1])}</a>'
-            + (f'<a href="{right[0]}">{escape(right[1])} ›</a>' if right else "") + "</nav>")
+def trail(*items: tuple[str | None, str]) -> str:
+    """Fil d'Ariane : Accueil › Rubrique › Page (dernier élément sans lien)."""
+    parts = [f'<a href="{href}">{escape(label)}</a>' if href else f'<span aria-current="page">{escape(label)}</span>' for href, label in items]
+    return '<nav class="trail" aria-label="Fil d\'Ariane">' + '<span class="sep" aria-hidden="true">›</span>'.join(parts) + "</nav>"
 
 
 # Pas de mascotte sur l'Observatoire (ton sobre, voir LOGO de build_beta) : boutons sans tête d'ourson.
@@ -434,6 +434,7 @@ def page(site: Site, path: str, title: str, description: str, tab: str, body: st
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Work+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/observatoire.css">
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/assets/search.js?v=1"></script>
 {ld_html}</head>
 <body>
 <div class="masthead" id="top">
@@ -513,6 +514,23 @@ def home_nav() -> str:
                    f'{"<span class=\"lg\"> vérifiés</span>" if key == "faits" else ""}</a>' for key, href, label in TABS)
 
 
+def search_index(site: Site) -> list[dict[str, Any]]:
+    """Index de la recherche globale (web/beta/search.js) : personnalités vérifiées, candidats 2027, partis, sujets."""
+    out: list[dict[str, Any]] = []
+    for pid, url in site.person_url.items():
+        n = len(site.of_person(pid))
+        cand = site.candidate_by_pid.get(pid)
+        if not n and not cand:
+            continue
+        out.append({"t": site.persons[pid], "k": "Candidat 2027 · " + cand["votona_party"] if cand else "Personnalité", "u": url, "n": n, **({"top": 1} if cand and n else {})})
+    for party_id, url in site.party_url.items():
+        n = sum(f["party"]["id"] == party_id for f in site.facts)
+        out.append({"t": site.parties[party_id], "k": "Parti", "u": url, "n": n})
+    for fid, label in FAMILIES:
+        out.append({"t": label, "k": "Sujet", "u": f"/sujets/{fid}/", "n": sum(f["family"] == fid for f in site.facts)})
+    return out
+
+
 def breadcrumb_ld(*items: tuple[str, str]) -> dict[str, Any]:
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": name, "item": SITE_URL + path} for i, (path, name) in enumerate(items)]}
@@ -537,7 +555,7 @@ def person_page(site: Site, pid: str) -> tuple[str, str, bool]:
     props = "".join(f'<img class="hp hp{i + 1}" src="/assets/props/{THEME[fid][1]}.svg" alt="" width="{size}" height="{size}">'
                     for i, ((fid, n), size) in enumerate(zip(fams, (58, 46, 40, 34))) if n)
     stat = plural(len(facts), "déclaration vérifiée", "déclarations vérifiées") if facts else "Aucune vérification à ce jour"
-    parts = [crumbs(("/candidats/", "Candidats 2027") if cand else ("/personnalites/", "Personnalités"), ("/sujets/", "Sujets")),
+    parts = [trail(("/", "Accueil"), ("/candidats/", "Candidats 2027") if cand else ("/personnalites/", "Personnalités"), (None, name)),
              f'<div class="cand-header" style="--cc:{color}"><div class="cand-avatar{" has-ph" if site.portrait_key(pid) else ""}" aria-hidden="true">{avatar_inner(site, pid, name, 168)}</div>'
              f'<div class="cand-id"><h1>{escape(name)}</h1><p class="party">{escape(party)}</p><p class="cand-stat">{stat}</p></div>'
              f'<div class="hero-props" aria-hidden="true">{props}</div></div>',
@@ -598,7 +616,7 @@ def party_page(site: Site, party_id: str) -> tuple[str, str]:
         f'<a class="linkish" href="{site.person_url[c["pid"]]}">{escape(c["name"])}</a> '
         f'(<a href="{escape(c["votona_url"])}">positions sur Votona</a>)' for c in cands) + "</p>") if cands else ""
     body = "\n".join([
-        crumbs(("/partis/", "Partis"), ("/candidats/", "Candidats 2027")),
+        trail(("/", "Accueil"), ("/partis/", "Partis"), (None, name)),
         intro(name, "Déclarations de personnes affiliées à ce parti à la date où elles ont été faites. La couverture dépend des "
                     "rédactions et des affiliations connues : elle ne représente pas l'ensemble du parti.",
               [(len(facts), "déclarations vérifiées" if len(facts) > 1 else "déclaration vérifiée"),
@@ -624,7 +642,7 @@ def family_page(site: Site, fid: str) -> tuple[str, str]:
         f'<a href="{VOTONA}/sujets/{t["slug"]}/">Que proposent les candidats ? (Votona)</a></div></div>'
         f'<span class="n2">{str(t["n"]) + " vérif." if t["n"] else "aucune vérification"}</span></div>' for t in topics)
     body = "\n".join([
-        crumbs(("/sujets/", "Sujets"), ("/candidats/", "Candidats 2027")),
+        trail(("/", "Accueil"), ("/sujets/", "Sujets"), (None, label)),
         theme_hero(fid, label, f"Thème attribué automatiquement, à titre indicatif. {len(scoped)} de ces déclarations viennent "
                                "des candidats 2027 ou de leurs partis.",
                    "Sujet · " + plural(len(facts), "déclaration vérifiée", "déclarations vérifiées")),
@@ -697,7 +715,7 @@ def index_pages(site: Site) -> dict[str, str]:
                                         intro("Les personnalités vérifiées par les fact-\u2060checkers", PEOPLE_INTRO,
                                               [(len(by_person), "personnalités"), (len(site.facts), "déclarations vérifiées")],
                                               ("economie", "securite", "ecologie")),
-                                        crumbs(("/candidats/", "Candidats 2027"), ("/sujets/", "Sujets")),
+                                        trail(("/", "Accueil"), ("/candidats/", "Candidats 2027"), (None, "Personnalités")),
                                         facts_tabs("toutes"),
                                         search_box("Rechercher une personnalité…", "Aucune personnalité ne correspond à cette recherche."),
                                         f'<h2 class="sr-h">Liste alphabétique</h2><p class="small muted" style="margin:0">{plural(len(by_person), "personnalité", "personnalités")} avec au moins une vérification, par ordre alphabétique.</p>',
@@ -912,6 +930,7 @@ def build(site: Site, site_dir: Path) -> list[str]:
     """Écrit toutes les pages et le plan du site ; renvoie les adresses indexables."""
     (site_dir / "assets").mkdir(parents=True, exist_ok=True)
     (site_dir / "assets" / "observatoire.css").write_text(stylesheet(), encoding="utf-8")
+    (site_dir / "assets" / "search.js").write_text((TEMPLATE.parent / "search.js").read_text(encoding="utf-8"), encoding="utf-8")
     for d in ("candidats", "personnalites", "partis", "sujets", "methode", "vous-etes-cite", "credits-photos"):  # pages recréées à chaque fois
         if (site_dir / d).exists():
             shutil.rmtree(site_dir / d)
@@ -951,6 +970,7 @@ def build(site: Site, site_dir: Path) -> list[str]:
         out.write_text(html, encoding="utf-8")
     (site_dir / "404.html").write_text(not_found_page(site), encoding="utf-8")
     (site_dir / "donnees").mkdir(exist_ok=True)
+    (site_dir / "donnees" / "recherche.json").write_text(json.dumps(search_index(site), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (site_dir / "donnees" / "votona.json").write_text(
         json.dumps(votona_summary(site), ensure_ascii=False, indent=1), encoding="utf-8")
     lastmod = site.generated_at[:10]

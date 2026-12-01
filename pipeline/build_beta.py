@@ -109,6 +109,7 @@ __ROBOTS__<meta name="description" content="Votona Observatoire : les vérificat
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="Votona Observatoire - dernières vérifications" href="/flux.xml">
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/assets/search.js?v=1"></script>
 <style>:root{color-scheme:light}body{margin:0;padding:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
