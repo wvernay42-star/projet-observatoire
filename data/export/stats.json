@@ -3280,17 +3280,17 @@
    "last_review_date": "2026-11-24"
   },
   "Q27978402": {
-   "n_claims": 113,
+   "n_claims": 114,
    "verdicts": {
     "true": 29,
     "mostly_true": 24,
-    "half_true": 17,
+    "half_true": 18,
     "mostly_false": 18,
     "false": 22,
     "unrated": 3
    },
    "n_sources": 6,
-   "last_review_date": "2026-11-25"
+   "last_review_date": "2026-11-30"
   },
   "Q3058074": {
    "n_claims": 3,
