@@ -185,6 +185,42 @@
   ]
  },
  {
+  "id": "c_99ff153c3804a027",
+  "person": {
+   "id": "Q29575749",
+   "name": "Manuel Bompard",
+   "votona_id": null
+  },
+  "party": {
+   "id": null,
+   "name": null,
+   "short_name": null,
+   "status": "ambiguous",
+   "name_at_date": null,
+   "short_name_at_date": null
+  },
+  "claim_text": "Le 100% sécu, \"ça existe en France, en Alsace-Moselle\"",
+  "claim_date": "2026-11-24",
+  "date_precision": "day",
+  "date_is_fallback": false,
+  "country": "FR",
+  "attribution_status": "auto_sure",
+  "theme": "Protection sociale",
+  "votona_topics": [],
+  "verdict": "half_true",
+  "reviews": [
+   {
+    "source_id": "tf1info_verificateurs",
+    "source_name": "TF1 Info – Les Vérificateurs",
+    "url": "https://www.tf1info.fr/politique/elections/presidentielle/verif-defendu-par-jean-luc-melenchon-le-100-pourcents-secu-existe-t-il-deja-en-alsace-moselle-2479212.html",
+    "title": "VÉRIF' - Remoursement des frais de santé : défendu par Jean-Luc Mélenchon, le \"100% Sécu\" existe-t-il déjà en Alsace-Moselle ?",
+    "rating_original": "En partie vrai",
+    "rating_normalized": "half_true",
+    "review_date": "2026-12-02"
+   }
+  ]
+ },
+ {
   "id": "c_aeba22f4797f3148",
   "person": {
    "id": "Q941949",
@@ -1207,6 +1243,42 @@
     "rating_original": "En partie vrai",
     "rating_normalized": "half_true",
     "review_date": "2026-10-27"
+   }
+  ]
+ },
+ {
+  "id": "c_7c147e635f42a7d5",
+  "person": {
+   "id": "Q5829",
+   "name": "Jean-Luc Mélenchon",
+   "votona_id": "melenchon"
+  },
+  "party": {
+   "id": null,
+   "name": null,
+   "short_name": null,
+   "status": "ambiguous",
+   "name_at_date": null,
+   "short_name_at_date": null
+  },
+  "claim_text": "En France 50% de la propriété du multi logement est le fait de 3% de la population",
+  "claim_date": "2026-10-25",
+  "date_precision": "day",
+  "date_is_fallback": false,
+  "country": "FR",
+  "attribution_status": "auto_sure",
+  "theme": "Société",
+  "votona_topics": [],
+  "verdict": "half_true",
+  "reviews": [
+   {
+    "source_id": "tf1info_verificateurs",
+    "source_name": "TF1 Info – Les Vérificateurs",
+    "url": "https://www.tf1info.fr/immobilier/verif-la-moitie-des-logements-loues-par-des-particuliers-est-elle-detenue-par-seulement-3-des-francais-2472568.html",
+    "title": "VÉRIF' - La moitié des logements loués par des particuliers est-elle détenue par seulement 3% des Français ?",
+    "rating_original": "En partie vrai",
+    "rating_normalized": "half_true",
+    "review_date": "2026-12-01"
    }
   ]
  },

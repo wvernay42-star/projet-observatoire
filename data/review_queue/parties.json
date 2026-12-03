@@ -1,1 +1,50 @@
-[]
+[
+ {
+  "claim_id": "c_7c147e635f42a7d5",
+  "claim_text": "En France 50% de la propriété du multi logement est le fait de 3% de la population",
+  "claim_date": "2026-10-25",
+  "reviews": [
+   {
+    "url": "https://www.tf1info.fr/immobilier/verif-la-moitie-des-logements-loues-par-des-particuliers-est-elle-detenue-par-seulement-3-des-francais-2472568.html",
+    "source_id": "tf1info_verificateurs",
+    "claimant": "Jean-Luc Mélenchon",
+    "rating_original": "En partie vrai",
+    "rating_normalized": "half_true",
+    "review_date": "2026-12-01"
+   }
+  ],
+  "person": {
+   "id": "Q5829",
+   "name": "Jean-Luc Mélenchon"
+  },
+  "status": "ambiguous",
+  "candidates": [
+   "Q27978402",
+   "Q922707"
+  ]
+ },
+ {
+  "claim_id": "c_99ff153c3804a027",
+  "claim_text": "Le 100% sécu, \"ça existe en France, en Alsace-Moselle\"",
+  "claim_date": "2026-11-24",
+  "reviews": [
+   {
+    "url": "https://www.tf1info.fr/politique/elections/presidentielle/verif-defendu-par-jean-luc-melenchon-le-100-pourcents-secu-existe-t-il-deja-en-alsace-moselle-2479212.html",
+    "source_id": "tf1info_verificateurs",
+    "claimant": "Manuel Bompard",
+    "rating_original": "En partie vrai",
+    "rating_normalized": "half_true",
+    "review_date": "2026-12-02"
+   }
+  ],
+  "person": {
+   "id": "Q29575749",
+   "name": "Manuel Bompard"
+  },
+  "status": "ambiguous",
+  "candidates": [
+   "Q27978402",
+   "Q922707"
+  ]
+ }
+]

@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0"><channel><title>Votona Observatoire - dernières vérifications</title><link>https://observatoire.votona.fr/</link>
 <description>Les dernières déclarations politiques vérifiées par les rédactions françaises de fact-checking, avec le verdict d'origine.</description>
-<language>fr</language><lastBuildDate>Wed, 02 Dec 2026 05:00:46 +0000</lastBuildDate>
+<language>fr</language><lastBuildDate>Thu, 03 Dec 2026 05:00:40 +0000</lastBuildDate>
+<item><title>Manuel Bompard : « Le 100% sécu, "ça existe en France, en Alsace-Moselle" »</title>
+<link>https://www.tf1info.fr/politique/elections/presidentielle/verif-defendu-par-jean-luc-melenchon-le-100-pourcents-secu-existe-t-il-deja-en-alsace-moselle-2479212.html</link><guid isPermaLink="false">c_99ff153c3804a027</guid><pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+<description>« En partie vrai » selon TF1 Info – Les Vérificateurs</description></item>
+<item><title>Jean-Luc Mélenchon : « En France 50% de la propriété du multi logement est le fait de 3% de la population »</title>
+<link>https://www.tf1info.fr/immobilier/verif-la-moitie-des-logements-loues-par-des-particuliers-est-elle-detenue-par-seulement-3-des-francais-2472568.html</link><guid isPermaLink="false">c_7c147e635f42a7d5</guid><pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate>
+<description>« En partie vrai » selon TF1 Info – Les Vérificateurs</description></item>
 <item><title>Clémence Guetté : « En France métropolitaine, 27% des femmes enceintes continuent de consommer de l'alcool durant leur grossesse »</title>
 <link>https://www.tf1info.fr/sante/verif-une-femme-sur-quatre-continue-t-elle-de-boire-de-l-alcool-pendant-sa-grossesse-en-france-metropolitaine-2479019.html</link><guid isPermaLink="false">c_9a4a7b4cd18ba7db</guid><pubDate>Mon, 30 Nov 2026 12:00:00 +0000</pubDate>
 <description>« En partie vrai » selon TF1 Info – Les Vérificateurs</description></item>
@@ -145,11 +151,5 @@
 <description>« Plutôt Vrai » selon franceinfo Vrai ou Fake</description></item>
 <item><title>Sarah Knafo : « Le Code du travail fait 4.000 pages en France, et seulement 49 pages en Suisse »</title>
 <link>https://poligraph.fr/factchecks/2026-09-07-verif-le-code-du-travail-fait-il-4-000-pages-en-france-contre-seulement-49-en-suisse</link><guid isPermaLink="false">c_516377b5ea7503d3</guid><pubDate>Mon, 07 Sep 2026 12:00:00 +0000</pubDate>
-<description>« Faux » selon Poligraph ; « Faux » selon TF1 Info – Les Vérificateurs</description></item>
-<item><title>Sébastien Lecornu : « Les véhicules électriques ont battu un record, atteignant 38% des ventes en août »</title>
-<link>https://www.tf1info.fr/economie/verif-les-vehicules-electriques-ont-ils-battu-un-record-atteignant-38-des-ventes-en-aout-2462179.html</link><guid isPermaLink="false">c_4c3859ef1b71f879</guid><pubDate>Thu, 03 Sep 2026 12:00:00 +0000</pubDate>
-<description>« En partie vrai » selon TF1 Info – Les Vérificateurs</description></item>
-<item><title>Emmanuel Macron : « À l'époque où j'étais élèves, les vacances d'été commençaient au 14 juillet »</title>
-<link>https://poligraph.fr/factchecks/2026-09-02-verif-x27-emmanuel-macron-assure-qu-x27-a-son-epoque-les-vacances-d-x27-ete-commencaient-autour-du-14</link><guid isPermaLink="false">c_bcca6625c1f9c10c</guid><pubDate>Wed, 02 Sep 2026 12:00:00 +0000</pubDate>
 <description>« Faux » selon Poligraph ; « Faux » selon TF1 Info – Les Vérificateurs</description></item>
 </channel></rss>

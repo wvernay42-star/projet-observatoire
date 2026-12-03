@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T05:00:46+00:00",
+ "generated_at": "2026-12-03T05:00:40+00:00",
  "scope": "Sur les déclarations vérifiées, pas sur l'ensemble des propos tenus.",
  "candidats": {
   "bardella": {
@@ -47,7 +47,7 @@
    "last_review": "2026-11-20"
   },
   "melenchon": {
-   "n": 26,
+   "n": 27,
    "url": "https://observatoire.votona.fr/candidats/melenchon/",
    "sources": [
     "20 Minutes – Fake Off",
@@ -57,7 +57,7 @@
     "TF1 Info – Les Vérificateurs",
     "franceinfo Vrai ou Fake"
    ],
-   "last_review": "2026-10-13"
+   "last_review": "2026-12-01"
   },
   "glucksmann": {
    "n": 6,
@@ -252,7 +252,7 @@
    "url": "https://observatoire.votona.fr/sujets/economie/"
   },
   "social": {
-   "n": 63,
+   "n": 64,
    "url": "https://observatoire.votona.fr/sujets/social/"
   },
   "securite": {
@@ -268,7 +268,7 @@
    "url": "https://observatoire.votona.fr/sujets/europe/"
   },
   "societe": {
-   "n": 61,
+   "n": 62,
    "url": "https://observatoire.votona.fr/sujets/societe/"
   },
   "defense": {
