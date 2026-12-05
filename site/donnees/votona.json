@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T04:59:58+00:00",
+ "generated_at": "2026-12-05T05:00:01+00:00",
  "scope": "Sur les déclarations vérifiées, pas sur l'ensemble des propos tenus.",
  "candidats": {
   "bardella": {
@@ -248,7 +248,7 @@
  },
  "sujets": {
   "economie": {
-   "n": 87,
+   "n": 88,
    "url": "https://observatoire.votona.fr/sujets/economie/"
   },
   "social": {

@@ -1159,17 +1159,17 @@
    "last_review_date": "2023-09-15"
   },
   "Q2413788": {
-   "n_claims": 2,
+   "n_claims": 3,
    "verdicts": {
     "true": 1,
-    "mostly_true": 1,
+    "mostly_true": 2,
     "half_true": 0,
     "mostly_false": 0,
     "false": 0,
     "unrated": 0
    },
    "n_sources": 1,
-   "last_review_date": "2024-01-24"
+   "last_review_date": "2026-12-02"
   },
   "Q2414678": {
    "n_claims": 2,
@@ -1653,17 +1653,17 @@
    "last_review_date": "2021-07-28"
   },
   "Q30343128": {
-   "n_claims": 13,
+   "n_claims": 14,
    "verdicts": {
     "true": 3,
-    "mostly_true": 3,
+    "mostly_true": 4,
     "half_true": 3,
     "mostly_false": 1,
     "false": 3,
     "unrated": 0
    },
    "n_sources": 4,
-   "last_review_date": "2026-10-16"
+   "last_review_date": "2026-12-03"
   },
   "Q30343212": {
    "n_claims": 1,
@@ -3280,17 +3280,17 @@
    "last_review_date": "2026-11-24"
   },
   "Q27978402": {
-   "n_claims": 116,
+   "n_claims": 117,
    "verdicts": {
     "true": 29,
-    "mostly_true": 24,
+    "mostly_true": 25,
     "half_true": 20,
     "mostly_false": 18,
     "false": 22,
     "unrated": 3
    },
    "n_sources": 6,
-   "last_review_date": "2026-12-02"
+   "last_review_date": "2026-12-03"
   },
   "Q3058074": {
    "n_claims": 3,
@@ -3542,17 +3542,17 @@
  },
  "country": {
   "FR": {
-   "n_claims": 809,
+   "n_claims": 811,
    "verdicts": {
     "true": 135,
-    "mostly_true": 132,
+    "mostly_true": 134,
     "half_true": 134,
     "mostly_false": 176,
     "false": 206,
     "unrated": 26
    },
    "n_sources": 6,
-   "last_review_date": "2026-12-02"
+   "last_review_date": "2026-12-03"
   }
  },
  "month": {
@@ -4766,16 +4766,29 @@
    "last_review_date": "2026-12-01"
   },
   "2026-11": {
-   "n_claims": 27,
+   "n_claims": 28,
    "verdicts": {
     "true": 4,
-    "mostly_true": 6,
+    "mostly_true": 7,
     "half_true": 8,
     "mostly_false": 7,
     "false": 1,
     "unrated": 1
    },
    "n_sources": 4,
+   "last_review_date": "2026-12-03"
+  },
+  "2026-12": {
+   "n_claims": 1,
+   "verdicts": {
+    "true": 0,
+    "mostly_true": 1,
+    "half_true": 0,
+    "mostly_false": 0,
+    "false": 0,
+    "unrated": 0
+   },
+   "n_sources": 1,
    "last_review_date": "2026-12-02"
   }
  }

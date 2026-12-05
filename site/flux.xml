@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0"><channel><title>Votona Observatoire - dernières vérifications</title><link>https://observatoire.votona.fr/</link>
 <description>Les dernières déclarations politiques vérifiées par les rédactions françaises de fact-checking, avec le verdict d'origine.</description>
-<language>fr</language><lastBuildDate>Fri, 04 Dec 2026 04:59:58 +0000</lastBuildDate>
+<language>fr</language><lastBuildDate>Sat, 05 Dec 2026 05:00:01 +0000</lastBuildDate>
+<item><title>Mathilde Panot : « Les journalistes, en Belgique, n'invitent pas l'extrême droite sur les plateaux télé »</title>
+<link>https://www.tf1info.fr/politique/elections/presidentielle/verif-est-il-vrai-qu-en-belgique-les-journalistes-n-invitent-pas-l-extreme-droite-sur-les-plateaux-tele-2479753.html</link><guid isPermaLink="false">c_20e6640d0417e04d</guid><pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
+<description>« Plutôt vrai » selon TF1 Info – Les Vérificateurs</description></item>
+<item><title>Christine Pirès-Beaune : « Le coût des niches fiscales pour les finances publiques a "presque doublé en vingt ans" ? »</title>
+<link>https://www.tf1info.fr/economie/verif-niches-fiscales-france-leur-cout-pour-les-finances-publiques-a-t-il-presque-double-en-vingt-ans-2479518.html</link><guid isPermaLink="false">c_5fbb0efbdc625489</guid><pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+<description>« Plutôt vrai » selon TF1 Info – Les Vérificateurs</description></item>
 <item><title>Manuel Bompard : « Le 100% sécu, "ça existe en France, en Alsace-Moselle" »</title>
 <link>https://www.tf1info.fr/politique/elections/presidentielle/verif-defendu-par-jean-luc-melenchon-le-100-pourcents-secu-existe-t-il-deja-en-alsace-moselle-2479212.html</link><guid isPermaLink="false">c_99ff153c3804a027</guid><pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
 <description>« En partie vrai » selon TF1 Info – Les Vérificateurs</description></item>
@@ -146,10 +152,4 @@
 <item><title>Mathilde Panot : « Le blocage des prix du carburant ne coûte pas un seul euro d'argent public »</title>
 <link>https://www.tf1info.fr/politique/verif-blocage-des-prix-du-carburant-une-mesure-qui-ne-coute-pas-un-seul-euro-d-argent-public-vraiment-2463427.html</link><guid isPermaLink="false">c_e4eb0075c71fba49</guid><pubDate>Thu, 10 Sep 2026 12:00:00 +0000</pubDate>
 <description>« En partie vrai » selon TF1 Info – Les Vérificateurs</description></item>
-<item><title>Jean-Luc Mélenchon : « Ça suffit le coup du soit disant prix Nobel d'économie. Ce n'est pas le même prix Nobel que celui de médecine ou de physique. C'est le prix créé par une banque suédoise qu'ils ont eux-mêmes appelé "Nobel" en prétendu hommage à l'inventeur de la dynamite. »</title>
-<link>https://www.franceinfo.fr/monde/prix-nobel/vrai-ou-faux-le-nobel-d-economie-est-il-un-soi-disant-prix-nobel-comme-le-juge-jean-luc-melenchon_8182844.html</link><guid isPermaLink="false">c_ae641593ed789043</guid><pubDate>Wed, 09 Sep 2026 12:00:00 +0000</pubDate>
-<description>« Plutôt Vrai » selon franceinfo Vrai ou Fake</description></item>
-<item><title>Sarah Knafo : « Le Code du travail fait 4.000 pages en France, et seulement 49 pages en Suisse »</title>
-<link>https://poligraph.fr/factchecks/2026-09-07-verif-le-code-du-travail-fait-il-4-000-pages-en-france-contre-seulement-49-en-suisse</link><guid isPermaLink="false">c_516377b5ea7503d3</guid><pubDate>Mon, 07 Sep 2026 12:00:00 +0000</pubDate>
-<description>« Faux » selon Poligraph ; « Faux » selon TF1 Info – Les Vérificateurs</description></item>
 </channel></rss>

@@ -1,5 +1,82 @@
 [
  {
+  "id": "c_5fbb0efbdc625489",
+  "person": {
+   "id": "Q2413788",
+   "name": "Christine Pirès-Beaune",
+   "votona_id": null
+  },
+  "party": {
+   "id": null,
+   "name": null,
+   "short_name": null,
+   "status": "undated",
+   "name_at_date": null,
+   "short_name_at_date": null
+  },
+  "claim_text": "Le coût des niches fiscales pour les finances publiques a \"presque doublé en vingt ans\" ?",
+  "claim_date": "2026-12-01",
+  "date_precision": "day",
+  "date_is_fallback": false,
+  "country": "FR",
+  "attribution_status": "validated",
+  "theme": "Économie & travail",
+  "votona_topics": [
+   {
+    "slug": "baisser-les-depenses-publiques",
+    "label": "Baisser les dépenses publiques"
+   }
+  ],
+  "verdict": "mostly_true",
+  "reviews": [
+   {
+    "source_id": "tf1info_verificateurs",
+    "source_name": "TF1 Info – Les Vérificateurs",
+    "url": "https://www.tf1info.fr/economie/verif-niches-fiscales-france-leur-cout-pour-les-finances-publiques-a-t-il-presque-double-en-vingt-ans-2479518.html",
+    "title": "VÉRIF' - Niches fiscales : leur coût pour les finances publiques a-t-il \"presque doublé en vingt ans\" ?",
+    "rating_original": "Plutôt vrai",
+    "rating_normalized": "mostly_true",
+    "review_date": "2026-12-02"
+   }
+  ]
+ },
+ {
+  "id": "c_20e6640d0417e04d",
+  "person": {
+   "id": "Q30343128",
+   "name": "Mathilde Panot",
+   "votona_id": null
+  },
+  "party": {
+   "id": "Q27978402",
+   "name": "La France insoumise",
+   "short_name": "LFI",
+   "status": "ok",
+   "name_at_date": "La France insoumise",
+   "short_name_at_date": "LFI"
+  },
+  "claim_text": "Les journalistes, en Belgique, n'invitent pas l'extrême droite sur les plateaux télé",
+  "claim_date": "2026-11-29",
+  "date_precision": "day",
+  "date_is_fallback": false,
+  "country": "FR",
+  "attribution_status": "auto_sure",
+  "theme": null,
+  "votona_topics": [],
+  "verdict": "mostly_true",
+  "reviews": [
+   {
+    "source_id": "tf1info_verificateurs",
+    "source_name": "TF1 Info – Les Vérificateurs",
+    "url": "https://www.tf1info.fr/politique/elections/presidentielle/verif-est-il-vrai-qu-en-belgique-les-journalistes-n-invitent-pas-l-extreme-droite-sur-les-plateaux-tele-2479753.html",
+    "title": "VÉRIF' - Est-il vrai qu'en Belgique \"les journalistes n'invitent pas l'extrême droite\" sur les plateaux télé ?",
+    "rating_original": "Plutôt vrai",
+    "rating_normalized": "mostly_true",
+    "review_date": "2026-12-03"
+   }
+  ]
+ },
+ {
   "id": "c_67894d2fe7436783",
   "person": {
    "id": "Q544725",
