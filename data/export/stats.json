@@ -3215,17 +3215,17 @@
    "last_review_date": "2024-09-26"
   },
   "Q170972": {
-   "n_claims": 26,
+   "n_claims": 27,
    "verdicts": {
     "true": 6,
-    "mostly_true": 8,
+    "mostly_true": 9,
     "half_true": 5,
     "mostly_false": 4,
     "false": 3,
     "unrated": 0
    },
    "n_sources": 3,
-   "last_review_date": "2026-09-01"
+   "last_review_date": "2026-12-02"
   },
   "Q192821": {
    "n_claims": 19,
