@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T05:00:07+00:00",
+ "generated_at": "2026-12-09T05:00:12+00:00",
  "scope": "Sur les déclarations vérifiées, pas sur l'ensemble des propos tenus.",
  "candidats": {
   "bardella": {
@@ -68,14 +68,14 @@
    "last_review": "2026-11-23"
   },
   "tondelier": {
-   "n": 16,
+   "n": 17,
    "url": "https://observatoire.votona.fr/candidats/tondelier/",
    "sources": [
     "AFP Factuel",
     "TF1 Info – Les Vérificateurs",
     "franceinfo Vrai ou Fake"
    ],
-   "last_review": "2026-11-16"
+   "last_review": "2026-12-07"
   },
   "bertrand": {
    "n": 2,
@@ -264,7 +264,7 @@
    "url": "https://observatoire.votona.fr/sujets/ecologie/"
   },
   "europe": {
-   "n": 102,
+   "n": 103,
    "url": "https://observatoire.votona.fr/sujets/europe/"
   },
   "societe": {

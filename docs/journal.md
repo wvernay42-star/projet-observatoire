@@ -21,6 +21,19 @@ Les décisions durables sont aussi consignées dans [decisions.md](decisions.md)
 | — | Hébergement préprod (`preprod`) / prod (`main`) | ✅ en ligne (26/10) — projet Vercel `votona-observatoire` ; production indexable depuis le 28/10 |
 | — | Liens Votona → Observatoire | ⏳ actifs sur `draft` (test, 26/10) ; `main` sur demande du porteur |
 
+## 2026-12-09 — Routine quotidienne
+
+- Candidats : synchronisation depuis https://votona.fr/ (pas de clone Votona) : 0 ajouté, 0 modifié, 0 absent ; 3 à confirmer (Selma Labib, Antoine Mikolajczak, Teddy Riner).
+- Décisions de l'admin (Supabase) : 0 décision appliquée, 0 ignorée. `rating_map.csv` non modifié.
+- Collecte : google_factcheck 20 récupérées, 1 nouvelle (TF1 Info – Les Vérificateurs : Marine Tondelier, 06/12, « La chasse à courre est interdite dans quasiment tous les pays d'Europe », « En partie vrai » → half_true, auto_sure) ; datacommons_feed 4 récupérées, 0 nouvelle. Base : 7 741 vérifications (rechargée depuis data/store : 7 740).
+- Claims : auto_sure 484, validated 328, to_review 0, rejected 6 837. Exportées : 812 (+1), dont 257 de personnes liées à un candidat Votona (comptage sur `person.votona_id` dans data/export/facts.json).
+- Files déposées dans Supabase : libellés 0, attributions 0, partis 0, sources 7.
+- Part de verdicts positifs (toutes / attribuées) : TF1 Info 20,6 % / 40,5 % ; franceinfo 29,0 % / 37,2 % ; AFP Factuel 0,4 % / 2,7 % ; Poligraph 20,8 % / 24,4 % ; Les Décodeurs 1,6 % / 4,2 % ; 20 Minutes 10,9 % / 31,8 % ; Libération CheckNews 0 % / —.
+- Alertes : aucun résultat nouveau depuis 3 jours pour datacommons_feed. Aucune erreur de connecteur.
+- Images de partage : rien à créer.
+- Portraits : 0 traité ce jour (aucune personne restante), Wikimedia n'a pas limité l'accès ; 212 personnes, 212 traitées (105 ok, 79 sans photo, 4 non libres, 24 sans visage détecté), 0 restante.
+- Beta : build_beta exécuté (812 déclarations), artefact republié (version 51). 96 tests passent.
+
 ## 2026-12-08 — Routine quotidienne
 
 - Candidats : synchronisation depuis https://votona.fr/ (pas de clone Votona) : 0 ajouté, 0 modifié, 0 absent ; 3 à confirmer (Selma Labib, Antoine Mikolajczak, Teddy Riner).

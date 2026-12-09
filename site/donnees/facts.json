@@ -1,5 +1,41 @@
 [
  {
+  "id": "c_344f4607468a08ed",
+  "person": {
+   "id": "Q29917987",
+   "name": "Marine Tondelier",
+   "votona_id": "tondelier"
+  },
+  "party": {
+   "id": "Q613786",
+   "name": "Les Écologistes – Europe Écologie Les Verts",
+   "short_name": "EELV",
+   "status": "ok",
+   "name_at_date": "Les Écologistes – Europe Écologie Les Verts",
+   "short_name_at_date": "EELV"
+  },
+  "claim_text": "La chasse à courre est interdite dans quasiment tous les pays d'Europe",
+  "claim_date": "2026-12-06",
+  "date_precision": "day",
+  "date_is_fallback": false,
+  "country": "FR",
+  "attribution_status": "auto_sure",
+  "theme": "Europe & institutions",
+  "votona_topics": [],
+  "verdict": "half_true",
+  "reviews": [
+   {
+    "source_id": "tf1info_verificateurs",
+    "source_name": "TF1 Info – Les Vérificateurs",
+    "url": "https://www.tf1info.fr/societe/verif-la-chasse-a-courre-est-elle-une-pratique-interdite-dans-quasiment-tous-les-pays-d-europe-2480447.html",
+    "title": "VÉRIF' - La chasse à courre est-elle une pratique interdite dans \"quasiment tous les pays d'Europe\" ?",
+    "rating_original": "En partie vrai",
+    "rating_normalized": "half_true",
+    "review_date": "2026-12-07"
+   }
+  ]
+ },
+ {
   "id": "c_5fbb0efbdc625489",
   "person": {
    "id": "Q2413788",
