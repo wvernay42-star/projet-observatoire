@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T05:00:12+00:00",
+ "generated_at": "2026-12-10T04:59:59+00:00",
  "scope": "Sur les déclarations vérifiées, pas sur l'ensemble des propos tenus.",
  "candidats": {
   "bardella": {
@@ -222,12 +222,12 @@
    "last_review": "2026-11-11"
   },
   "polony": {
-   "n": 1,
+   "n": 2,
    "url": "https://observatoire.votona.fr/candidats/polony/",
    "sources": [
     "TF1 Info – Les Vérificateurs"
    ],
-   "last_review": "2026-11-25"
+   "last_review": "2026-12-09"
   },
   "riner": {
    "n": 1,
@@ -272,7 +272,7 @@
    "url": "https://observatoire.votona.fr/sujets/societe/"
   },
   "defense": {
-   "n": 53,
+   "n": 54,
    "url": "https://observatoire.votona.fr/sujets/defense/"
   }
  }

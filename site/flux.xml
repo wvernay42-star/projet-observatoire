@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0"><channel><title>Votona Observatoire - dernières vérifications</title><link>https://observatoire.votona.fr/</link>
 <description>Les dernières déclarations politiques vérifiées par les rédactions françaises de fact-checking, avec le verdict d'origine.</description>
-<language>fr</language><lastBuildDate>Wed, 09 Dec 2026 05:00:12 +0000</lastBuildDate>
+<language>fr</language><lastBuildDate>Thu, 10 Dec 2026 04:59:59 +0000</lastBuildDate>
+<item><title>Natacha Polony : « Il y avait un accord qui était quasiment signé en avril 2022 ce sont les Britanniques qui ont incité l'Ukraine à ne pas accepter cet accord »</title>
+<link>https://www.tf1info.fr/international/verif-un-accord-de-paix-quasiment-signe-entre-l-ukraine-et-la-russie-a-t-il-capote-en-2022-sous-la-pression-des-britanniques-2480867.html</link><guid isPermaLink="false">c_ba89d0709fde579a</guid><pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
+<description>« Plutôt faux » selon TF1 Info – Les Vérificateurs</description></item>
 <item><title>Marine Tondelier : « La chasse à courre est interdite dans quasiment tous les pays d'Europe »</title>
 <link>https://www.tf1info.fr/societe/verif-la-chasse-a-courre-est-elle-une-pratique-interdite-dans-quasiment-tous-les-pays-d-europe-2480447.html</link><guid isPermaLink="false">c_344f4607468a08ed</guid><pubDate>Mon, 07 Dec 2026 12:00:00 +0000</pubDate>
 <description>« En partie vrai » selon TF1 Info – Les Vérificateurs</description></item>
@@ -149,7 +152,4 @@
 <item><title>Marine Le Pen : « On compte en France 9 millions de mètres carrés de bureaux inutilisés »</title>
 <link>https://poligraph.fr/factchecks/2026-09-14-verif-penurie-de-logements-y-a-t-il-9-millions-de-metres-carres-de-bu</link><guid isPermaLink="false">c_2c23915a4552ed2e</guid><pubDate>Mon, 14 Sep 2026 12:00:00 +0000</pubDate>
 <description>« En partie vrai » selon Poligraph ; « En partie vrai » selon TF1 Info – Les Vérificateurs</description></item>
-<item><title>Arnaud Rousseau : « Dans une baguette de pain qui coûte 1,10 euros, la part du blé qui revient à l'agriculteur, c'est 7 à 8 centimes »</title>
-<link>https://poligraph.fr/factchecks/2026-09-14-verif-x27-les-agriculteurs-touchent-ils-reellement-7-a-8-centimes-sur</link><guid isPermaLink="false">c_77d2607800ae74f3</guid><pubDate>Mon, 14 Sep 2026 12:00:00 +0000</pubDate>
-<description>« Plutôt faux » selon Poligraph ; « Plutôt faux » selon TF1 Info – Les Vérificateurs</description></item>
 </channel></rss>

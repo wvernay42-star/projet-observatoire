@@ -100,3 +100,5 @@
 {"connector": "datacommons_feed", "errors": null, "fetched": 4, "id": 100, "new_reviews": 0, "started_at": "2026-12-08T04:59:51+00:00"}
 {"connector": "google_factcheck", "errors": null, "fetched": 20, "id": 101, "new_reviews": 1, "started_at": "2026-12-09T04:59:53+00:00"}
 {"connector": "datacommons_feed", "errors": null, "fetched": 4, "id": 102, "new_reviews": 0, "started_at": "2026-12-09T04:59:53+00:00"}
+{"connector": "google_factcheck", "errors": null, "fetched": 21, "id": 103, "new_reviews": 6, "started_at": "2026-12-10T04:59:50+00:00"}
+{"connector": "datacommons_feed", "errors": null, "fetched": 4, "id": 104, "new_reviews": 0, "started_at": "2026-12-10T04:59:50+00:00"}

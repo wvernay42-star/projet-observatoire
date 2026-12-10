@@ -1,1 +1,24 @@
-[]
+[
+ {
+  "claim_id": "c_bd319ceedfdf43ba",
+  "claim_text": "Pour la cinquième année consécutive, l'Assemblée ne pourra pas voter le budget de l'État",
+  "claim_date": "2026-12-09",
+  "reviews": [
+   {
+    "url": "https://www.tf1info.fr/politique/verif-budget-avec-ce-nouveau-recours-au-49-3-l-assemblee-nationale-est-elle-privee-de-vote-pour-la-5-annee-consecutive-2480865.html",
+    "source_id": "tf1info_verificateurs",
+    "claimant": "Eric Coquerel, député La France insoumise",
+    "rating_original": "Vrai",
+    "rating_normalized": "true",
+    "review_date": "2026-12-09"
+   }
+  ],
+  "reason": "nom retrouvé après retrait du contexte",
+  "candidates": [
+   {
+    "id": "Q17485936",
+    "name": "Éric Coquerel"
+   }
+  ]
+ }
+]

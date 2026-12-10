@@ -1,1 +1,23 @@
-[]
+[
+ {
+  "claim_id": "c_ba89d0709fde579a",
+  "claim_text": "Il y avait un accord qui était quasiment signé en avril 2022 ce sont les Britanniques qui ont incité l'Ukraine à ne pas accepter cet accord",
+  "claim_date": "2026-12-06",
+  "reviews": [
+   {
+    "url": "https://www.tf1info.fr/international/verif-un-accord-de-paix-quasiment-signe-entre-l-ukraine-et-la-russie-a-t-il-capote-en-2022-sous-la-pression-des-britanniques-2480867.html",
+    "source_id": "tf1info_verificateurs",
+    "claimant": "Natacha Polony",
+    "rating_original": "Plutôt faux",
+    "rating_normalized": "mostly_false",
+    "review_date": "2026-12-09"
+   }
+  ],
+  "person": {
+   "id": "Q941949",
+   "name": "Natacha Polony"
+  },
+  "status": "none",
+  "candidates": []
+ }
+]

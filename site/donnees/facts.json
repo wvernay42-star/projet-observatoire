@@ -36,6 +36,47 @@
   ]
  },
  {
+  "id": "c_ba89d0709fde579a",
+  "person": {
+   "id": "Q941949",
+   "name": "Natacha Polony",
+   "votona_id": "polony"
+  },
+  "party": {
+   "id": null,
+   "name": null,
+   "short_name": null,
+   "status": "none",
+   "name_at_date": null,
+   "short_name_at_date": null
+  },
+  "claim_text": "Il y avait un accord qui était quasiment signé en avril 2022 ce sont les Britanniques qui ont incité l'Ukraine à ne pas accepter cet accord",
+  "claim_date": "2026-12-06",
+  "date_precision": "day",
+  "date_is_fallback": false,
+  "country": "FR",
+  "attribution_status": "auto_sure",
+  "theme": "Défense & numérique",
+  "votona_topics": [
+   {
+    "slug": "continuer-laide-militaire-a-lukraine",
+    "label": "Continuer l'aide militaire à l'Ukraine"
+   }
+  ],
+  "verdict": "mostly_false",
+  "reviews": [
+   {
+    "source_id": "tf1info_verificateurs",
+    "source_name": "TF1 Info – Les Vérificateurs",
+    "url": "https://www.tf1info.fr/international/verif-un-accord-de-paix-quasiment-signe-entre-l-ukraine-et-la-russie-a-t-il-capote-en-2022-sous-la-pression-des-britanniques-2480867.html",
+    "title": "VÉRIF' - Un accord de paix \"quasiment signé\" entre l'Ukraine et la Russie a-t-il capoté en 2022 sous la pression des Britanniques ?",
+    "rating_original": "Plutôt faux",
+    "rating_normalized": "mostly_false",
+    "review_date": "2026-12-09"
+   }
+  ]
+ },
+ {
   "id": "c_5fbb0efbdc625489",
   "person": {
    "id": "Q2413788",
