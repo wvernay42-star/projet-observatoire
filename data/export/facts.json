@@ -1,5 +1,46 @@
 [
  {
+  "id": "c_bd319ceedfdf43ba",
+  "person": {
+   "id": "Q17485936",
+   "name": "Éric Coquerel",
+   "votona_id": null
+  },
+  "party": {
+   "id": null,
+   "name": null,
+   "short_name": null,
+   "status": "ambiguous",
+   "name_at_date": null,
+   "short_name_at_date": null
+  },
+  "claim_text": "Pour la cinquième année consécutive, l'Assemblée ne pourra pas voter le budget de l'État",
+  "claim_date": "2026-12-09",
+  "date_precision": "day",
+  "date_is_fallback": true,
+  "country": "FR",
+  "attribution_status": "validated",
+  "theme": "Économie & travail",
+  "votona_topics": [
+   {
+    "slug": "baisser-les-depenses-publiques",
+    "label": "Baisser les dépenses publiques"
+   }
+  ],
+  "verdict": "true",
+  "reviews": [
+   {
+    "source_id": "tf1info_verificateurs",
+    "source_name": "TF1 Info – Les Vérificateurs",
+    "url": "https://www.tf1info.fr/politique/verif-budget-avec-ce-nouveau-recours-au-49-3-l-assemblee-nationale-est-elle-privee-de-vote-pour-la-5-annee-consecutive-2480865.html",
+    "title": "VÉRIF' - Budget : avec ce nouveau recours au 49.3, l'Assemblée nationale est-elle privée de vote \"pour la 5ᵉ année consécutive\" ?",
+    "rating_original": "Vrai",
+    "rating_normalized": "true",
+    "review_date": "2026-12-09"
+   }
+  ]
+ },
+ {
   "id": "c_344f4607468a08ed",
   "person": {
    "id": "Q29917987",
@@ -46,7 +87,7 @@
    "id": null,
    "name": null,
    "short_name": null,
-   "status": "none",
+   "status": "no_party",
    "name_at_date": null,
    "short_name_at_date": null
   },
