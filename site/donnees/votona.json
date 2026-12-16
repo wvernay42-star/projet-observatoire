@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T05:00:11+00:00",
+ "generated_at": "2026-12-16T04:59:58+00:00",
  "scope": "Sur les déclarations vérifiées, pas sur l'ensemble des propos tenus.",
  "candidats": {
   "bardella": {
@@ -87,7 +87,7 @@
    "last_review": "2023-09-27"
   },
   "lepen": {
-   "n": 43,
+   "n": 44,
    "url": "https://observatoire.votona.fr/candidats/lepen/",
    "sources": [
     "20 Minutes – Fake Off",
@@ -97,7 +97,7 @@
     "TF1 Info – Les Vérificateurs",
     "franceinfo Vrai ou Fake"
    ],
-   "last_review": "2026-11-23"
+   "last_review": "2026-12-14"
   },
   "lisnard": {
    "n": 6,
@@ -264,7 +264,7 @@
    "url": "https://observatoire.votona.fr/sujets/ecologie/"
   },
   "europe": {
-   "n": 103,
+   "n": 104,
    "url": "https://observatoire.votona.fr/sujets/europe/"
   },
   "societe": {

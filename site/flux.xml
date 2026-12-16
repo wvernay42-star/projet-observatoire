@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0"><channel><title>Votona Observatoire - dernières vérifications</title><link>https://observatoire.votona.fr/</link>
 <description>Les dernières déclarations politiques vérifiées par les rédactions françaises de fact-checking, avec le verdict d'origine.</description>
-<language>fr</language><lastBuildDate>Tue, 15 Dec 2026 05:00:11 +0000</lastBuildDate>
+<language>fr</language><lastBuildDate>Wed, 16 Dec 2026 04:59:58 +0000</lastBuildDate>
+<item><title>Marine Le Pen : « Emmanuel Macron veut forcer un vote du budget européen sans légitimité »</title>
+<link>https://www.tf1info.fr/politique/elections/presidentielle/verif-un-mepris-de-la-democratie-emmanuel-macron-veut-il-vraiment-avancer-le-vote-du-budget-pluriannuel-europeen-2481933.html</link><guid isPermaLink="false">c_4bf4a4776538c1ca</guid><pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
+<description>« Plutôt faux » selon TF1 Info – Les Vérificateurs</description></item>
 <item><title>Éric Coquerel : « Pour la cinquième année consécutive, l'Assemblée ne pourra pas voter le budget de l'État »</title>
 <link>https://www.tf1info.fr/politique/verif-budget-avec-ce-nouveau-recours-au-49-3-l-assemblee-nationale-est-elle-privee-de-vote-pour-la-5-annee-consecutive-2480865.html</link><guid isPermaLink="false">c_bd319ceedfdf43ba</guid><pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
 <description>« Vrai » selon TF1 Info – Les Vérificateurs</description></item>
@@ -149,7 +152,4 @@
 <item><title>Marine Le Pen : « "Aujourd'hui, 70% des Français sont éligibles au parc social et seulement 11% en bénéficient" »</title>
 <link>https://poligraph.fr/factchecks/2026-09-17-vrai-ou-faux-est-il-vrai-que-quot-70-des-fran-ccedil-ais-sont-eacute</link><guid isPermaLink="false">c_675479b55c37dd44</guid><pubDate>Thu, 17 Sep 2026 12:00:00 +0000</pubDate>
 <description>« Plutôt faux » selon TF1 Info – Les Vérificateurs ; « Plutôt Faux » selon Poligraph ; « Plutôt Faux » selon franceinfo Vrai ou Fake</description></item>
-<item><title>Aurore Bergé : « Les 10% d'abattement des retraités sur l'impôt sur le revenu sont accordés pour "frais professionnels" »</title>
-<link>https://poligraph.fr/factchecks/2026-09-15-verif-impot-sur-le-revenu-les-10-d-abattement-des-retraites-sont-ils</link><guid isPermaLink="false">c_46ed272472b2f89d</guid><pubDate>Tue, 15 Sep 2026 12:00:00 +0000</pubDate>
-<description>« Plutôt faux » selon Poligraph ; « Plutôt faux » selon TF1 Info – Les Vérificateurs</description></item>
 </channel></rss>
