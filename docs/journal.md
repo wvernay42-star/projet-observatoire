@@ -21,6 +21,19 @@ Les décisions durables sont aussi consignées dans [decisions.md](decisions.md)
 | — | Hébergement préprod (`preprod`) / prod (`main`) | ✅ en ligne (26/10) — projet Vercel `votona-observatoire` ; production indexable depuis le 28/10 |
 | — | Liens Votona → Observatoire | ⏳ actifs sur `draft` (test, 26/10) ; `main` sur demande du porteur |
 
+## 2026-12-20 — Routine quotidienne
+
+- Candidats : synchronisation depuis https://votona.fr/ (pas de clone Votona) : 0 ajouté, 0 modifié, 0 absent ; 3 à confirmer (Selma Labib, Antoine Mikolajczak, Teddy Riner).
+- Décisions de l'admin (Supabase) : 0 décision appliquée, 0 ignorée. `rating_map.csv` non modifié.
+- Collecte : google_factcheck 20 récupérées, 2 nouvelles — 1 exportée (franceinfo Vrai ou Fake, Mathieu Lefèvre, porte-parole du gouvernement, sur les « 2,5 millions d'emplois créés » depuis 2017, « C'est plus compliqué », auto_sure ; parti à valider), 1 rejetée (TF1 Info — maladie de Charcot et vaccin contre le Covid, sans déclarant identifié) ; datacommons_feed 4 récupérées, 0 nouvelle. Base : 7 775 vérifications (rechargée depuis data/store : 7 773).
+- Claims : auto_sure 488, validated 329, to_review 0, rejected 6 866. Exportées : 817 (+1), dont 260 de personnes liées à un candidat Votona (comptage sur `person.votona_id` dans data/export/facts.json).
+- Files déposées dans Supabase : libellés 0, attributions 0, partis 1 (Mathieu Lefèvre), sources 7.
+- Part de verdicts positifs (toutes / attribuées) : TF1 Info 20,5 % / 40,3 % ; franceinfo 28,8 % / 37,0 % ; AFP Factuel 0,4 % / 2,7 % ; Poligraph 20,8 % / 24,4 % ; Les Décodeurs 1,6 % / 4,2 % ; 20 Minutes 10,8 % / 31,8 % ; Libération CheckNews 0 % / —.
+- Alertes : aucun résultat nouveau depuis 3 jours pour datacommons_feed. Aucune erreur de connecteur.
+- Images de partage : rien à créer.
+- Portraits : 0 traité ce jour (aucune personne restante), Wikimedia n'a pas limité l'accès ; 213 personnes, 213 traitées (105 ok, 79 sans photo, 4 non libres, 25 sans visage détecté), 0 restante.
+- Beta : build_beta exécuté (817 déclarations), artefact republié (version 62). 96 tests passent.
+
 ## 2026-12-19 — Routine quotidienne
 
 - Candidats : synchronisation depuis https://votona.fr/ (pas de clone Votona) : 0 ajouté, 0 modifié, 0 absent ; 3 à confirmer (Selma Labib, Antoine Mikolajczak, Teddy Riner).

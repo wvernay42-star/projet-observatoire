@@ -36,6 +36,42 @@
   ]
  },
  {
+  "id": "c_5681421adfe37bb9",
+  "person": {
+   "id": "Q112654129",
+   "name": "Mathieu Lefèvre",
+   "votona_id": null
+  },
+  "party": {
+   "id": null,
+   "name": null,
+   "short_name": null,
+   "status": "none",
+   "name_at_date": null,
+   "short_name_at_date": null
+  },
+  "claim_text": "2,5 millions d'emplois ont été créés depuis 2017",
+  "claim_date": "2026-12-17",
+  "date_precision": "day",
+  "date_is_fallback": false,
+  "country": "FR",
+  "attribution_status": "auto_sure",
+  "theme": "Économie & travail",
+  "votona_topics": [],
+  "verdict": "half_true",
+  "reviews": [
+   {
+    "source_id": "franceinfo_vraioufake",
+    "source_name": "franceinfo Vrai ou Fake",
+    "url": "https://www.franceinfo.fr/vrai-ou-fake/vrai-ou-faux-y-a-t-il-vraiment-eu-2-5-millions-d-emplois-crees-depuis-l-arrivee-au-pouvoir-d-emmanuel-macron-comme-l-affirme-le-porte-parole-du-gouvernement_8333412.html",
+    "title": "VRAI OU FAUX. Y a-t-il vraiment eu \"2,5 millions d'emplois créés\" depuis l'arrivée au pouvoir d'Emmanuel Macron, comme l'affirme le porte-parole du gouvernement ?",
+    "rating_original": "C’est plus compliqué",
+    "rating_normalized": "half_true",
+    "review_date": "2026-12-19"
+   }
+  ]
+ },
+ {
   "id": "c_4bf4a4776538c1ca",
   "person": {
    "id": "Q12927",
