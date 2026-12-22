@@ -21,6 +21,19 @@ Les décisions durables sont aussi consignées dans [decisions.md](decisions.md)
 | — | Hébergement préprod (`preprod`) / prod (`main`) | ✅ en ligne (26/10) — projet Vercel `votona-observatoire` ; production indexable depuis le 28/10 |
 | — | Liens Votona → Observatoire | ⏳ actifs sur `draft` (test, 26/10) ; `main` sur demande du porteur |
 
+## 2026-12-22 — Routine quotidienne
+
+- Candidats : synchronisation depuis https://votona.fr/ (pas de clone Votona) : 0 ajouté, 0 modifié, 0 nouvel absent ; Jordan Bardella reste au statut « retiré de la liste Votona » (depuis le 21/12) ; 3 à confirmer (Selma Labib, Antoine Mikolajczak, Teddy Riner).
+- Décisions de l'admin (Supabase) : 0 décision appliquée, 0 ignorée. `rating_map.csv` non modifié.
+- Collecte : google_factcheck 19 récupérées, 2 nouvelles, toutes deux rejetées (AFP Factuel, pas de personnalité politique attribuable : maladie de Charcot et vaccins contre le Covid-19, « sources multiples » ; vidéo prêtée à Emmanuel Macron et Félix Tshisekedi aux obsèques de Jose Chameleone) ; datacommons_feed 4 récupérées, 0 nouvelle. Base : 7 777 vérifications (rechargée depuis data/store : 7 775).
+- Claims : auto_sure 488, validated 329, to_review 0, rejected 6 868. Exportées : 817 (inchangé), dont 260 de personnes liées à un candidat Votona (comptage sur `person.votona_id` dans data/export/facts.json).
+- Files déposées dans Supabase : libellés 0, attributions 0, partis 0, sources 7.
+- Part de verdicts positifs (toutes / attribuées) : TF1 Info 20,5 % / 40,3 % ; franceinfo 28,8 % / 37,0 % ; AFP Factuel 0,4 % / 2,7 % ; Poligraph 20,8 % / 24,4 % ; Les Décodeurs 1,6 % / 4,2 % ; 20 Minutes 10,8 % / 31,8 % ; Libération CheckNews 0 % / —.
+- Alertes : aucun résultat nouveau depuis 3 jours pour datacommons_feed. Aucune erreur de connecteur.
+- Images de partage : rien à créer.
+- Portraits : 0 traité ce jour (aucune personne restante), Wikimedia n'a pas limité l'accès ; 213 personnes, 213 traitées (105 ok, 79 sans photo, 4 non libres, 25 sans visage détecté), 0 restante.
+- Beta : build_beta exécuté (817 déclarations), artefact republié (version 64). 96 tests passent.
+
 ## 2026-12-21 — Routine quotidienne
 
 - Candidats : synchronisation depuis https://votona.fr/ (pas de clone Votona) : 0 ajouté, 0 modifié, 1 absent de Votona (Jordan Bardella, statut passé à « retiré de la liste Votona ») ; 3 à confirmer (Selma Labib, Antoine Mikolajczak, Teddy Riner).
