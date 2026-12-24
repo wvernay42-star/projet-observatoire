@@ -1,5 +1,41 @@
 [
  {
+  "id": "c_37f77b133370deff",
+  "person": {
+   "id": "Q30339198",
+   "name": "Jean-Noël Barrot",
+   "votona_id": null
+  },
+  "party": {
+   "id": null,
+   "name": null,
+   "short_name": null,
+   "status": "undated",
+   "name_at_date": null,
+   "short_name_at_date": null
+  },
+  "claim_text": "Jean-Noël Barrot est-il vraiment entré dans Gaza ?",
+  "claim_date": "2026-12-21",
+  "date_precision": "day",
+  "date_is_fallback": false,
+  "country": "FR",
+  "attribution_status": "auto_sure",
+  "theme": "Défense & numérique",
+  "votona_topics": [],
+  "verdict": "mostly_false",
+  "reviews": [
+   {
+    "source_id": "franceinfo_vraioufake",
+    "source_name": "franceinfo Vrai ou Fake",
+    "url": "https://www.franceinfo.fr/vrai-ou-fake/vrai-ou-faux-le-ministre-des-affaires-etrangeres-francais-jean-noel-barrot-est-il-vraiment-entre-dans-gaza_8341232.html",
+    "title": "VRAI OU FAUX. Le ministre des Affaires étrangères français, Jean-Noël Barrot, est-il vraiment entré dans Gaza ?",
+    "rating_original": "Plutôt Faux",
+    "rating_normalized": "mostly_false",
+    "review_date": "2026-12-23"
+   }
+  ]
+ },
+ {
   "id": "c_2841838699d7f4f1",
   "person": {
    "id": "Q40655898",

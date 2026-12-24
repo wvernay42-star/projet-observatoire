@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0"><channel><title>Votona Observatoire - dernières vérifications</title><link>https://observatoire.votona.fr/</link>
 <description>Les dernières déclarations politiques vérifiées par les rédactions françaises de fact-checking, avec le verdict d'origine.</description>
-<language>fr</language><lastBuildDate>Wed, 23 Dec 2026 04:59:58 +0000</lastBuildDate>
+<language>fr</language><lastBuildDate>Thu, 24 Dec 2026 05:00:16 +0000</lastBuildDate>
+<item><title>Jean-Noël Barrot : « Jean-Noël Barrot est-il vraiment entré dans Gaza ? »</title>
+<link>https://www.franceinfo.fr/vrai-ou-fake/vrai-ou-faux-le-ministre-des-affaires-etrangeres-francais-jean-noel-barrot-est-il-vraiment-entre-dans-gaza_8341232.html</link><guid isPermaLink="false">c_37f77b133370deff</guid><pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+<description>« Plutôt Faux » selon franceinfo Vrai ou Fake</description></item>
 <item><title>Mathieu Lefèvre : « 2,5 millions d'emplois ont été créés depuis 2017 »</title>
 <link>https://www.franceinfo.fr/vrai-ou-fake/vrai-ou-faux-y-a-t-il-vraiment-eu-2-5-millions-d-emplois-crees-depuis-l-arrivee-au-pouvoir-d-emmanuel-macron-comme-l-affirme-le-porte-parole-du-gouvernement_8333412.html</link><guid isPermaLink="false">c_5681421adfe37bb9</guid><pubDate>Sat, 19 Dec 2026 12:00:00 +0000</pubDate>
 <description>« C’est plus compliqué » selon franceinfo Vrai ou Fake</description></item>
@@ -149,7 +152,4 @@
 <item><title>Bruno Retailleau : « La France est le "seul pays européen à voir le chômage augmenter" »</title>
 <link>https://poligraph.fr/factchecks/2026-09-23-verif-la-france-est-elle-vraiment-le-seul-pays-europeen-a-voir-le-cho</link><guid isPermaLink="false">c_224eb51f27052641</guid><pubDate>Wed, 23 Sep 2026 12:00:00 +0000</pubDate>
 <description>« Faux » selon Poligraph ; « Faux » selon TF1 Info – Les Vérificateurs</description></item>
-<item><title>Benjamin Haddad : « L'existence d'une menace russe fait consensus en Europe »</title>
-<link>https://www.tf1info.fr/international/verif-inquietude-sur-la-menace-hybride-russe-cette-crainte-francaise-fait-elle-consensus-en-europe-2465430.html</link><guid isPermaLink="false">c_ec5b83524d9270e4</guid><pubDate>Mon, 21 Sep 2026 12:00:00 +0000</pubDate>
-<description>« Vrai » selon TF1 Info – Les Vérificateurs</description></item>
 </channel></rss>
