@@ -7,12 +7,12 @@
    "votona_id": null
   },
   "party": {
-   "id": null,
-   "name": null,
-   "short_name": null,
-   "status": "undated",
-   "name_at_date": null,
-   "short_name_at_date": null
+   "id": "Q587370",
+   "name": "MoDem",
+   "short_name": "MoDem",
+   "status": "ok",
+   "name_at_date": "MoDem",
+   "short_name_at_date": "MoDem"
   },
   "claim_text": "Jean-Noël Barrot est-il vraiment entré dans Gaza ?",
   "claim_date": "2026-12-21",
