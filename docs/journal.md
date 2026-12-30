@@ -21,6 +21,20 @@ Les décisions durables sont aussi consignées dans [decisions.md](decisions.md)
 | — | Hébergement préprod (`preprod`) / prod (`main`) | ✅ en ligne (26/10) — projet Vercel `votona-observatoire` ; production indexable depuis le 28/10 |
 | — | Liens Votona → Observatoire | ⏳ actifs sur `draft` (test, 26/10) ; `main` sur demande du porteur |
 
+## 2026-12-30 — Routine quotidienne
+
+- Candidats : synchronisation depuis https://votona.fr/ (pas de clone Votona) : 0 ajouté, 0 modifié, 0 nouvel absent ; Jordan Bardella reste au statut « retiré de la liste Votona » (depuis le 21/12) ; 3 à confirmer (Selma Labib, Antoine Mikolajczak, Teddy Riner).
+- Décisions de l'admin (Supabase) : 0 décision appliquée, 0 ignorée. `rating_map.csv` non modifié.
+- Collecte : google_factcheck 11 récupérées, 0 nouvelle ; datacommons_feed en erreur (MemoryError), 0 récupérée. Base : 7 788 vérifications (rechargée depuis data/store : 7 788).
+- Claims : auto_sure 489, validated 329, to_review 0, rejected 6 878. Exportées : 818 (inchangé), dont 260 de personnes liées à un candidat Votona (comptage sur `person.votona_id` dans data/export/facts.json).
+- Files déposées dans Supabase : libellés 0, attributions 0, partis 0, sources 7.
+- Part de verdicts positifs (toutes / attribuées) : TF1 Info 20,5 % / 40,3 % ; franceinfo 28,7 % / 36,9 % ; AFP Factuel 0,4 % / 2,7 % ; Poligraph 20,8 % / 24,4 % ; Les Décodeurs 1,6 % / 4,2 % ; 20 Minutes 10,8 % / 31,8 % ; Libération CheckNews 0 % / —.
+- Alertes : aucun résultat nouveau depuis 3 jours pour google_factcheck (dernière nouveauté le 26/12) et datacommons_feed.
+- Alerte connecteur : le flux Data Commons pèse 2,78 Go (environ 200 Mo auparavant, d'après le connecteur), 3,8 millions d'éléments, pour l'essentiel des domaines de spam. Chargé en entier par `datacommons_feed`, il a épuisé la mémoire (16 Go) et fait tuer un premier lancement de run_daily, sans rien écrire. Relance avec mémoire plafonnée à 6 Go (`ulimit -v 6000000`) : seul ce connecteur échoue. Lecture au fil de l'eau du flux, à part : pour nos sources, depuis le 20/12, seulement 4 éléments (Les Décodeurs, sans date), tous déjà en base ; aucune vérification perdue. À corriger dans le code (hors routine) : lire le flux élément par élément. Sans correctif, run_daily risque d'être tué chaque jour.
+- Images de partage : rien à créer.
+- Portraits : 0 traité ce jour (aucune personne restante), Wikimedia n'a pas limité l'accès ; 213 personnes, 213 traitées (105 ok, 79 sans photo, 4 non libres, 25 sans visage détecté), 0 restante.
+- Beta : build_beta exécuté (818 déclarations), artefact republié (version 72). 96 tests passent.
+
 ## 2026-12-29 — Routine quotidienne
 
 - Candidats : synchronisation depuis https://votona.fr/ (pas de clone Votona) : 0 ajouté, 0 modifié, 0 nouvel absent ; Jordan Bardella reste au statut « retiré de la liste Votona » (depuis le 21/12) ; 3 à confirmer (Selma Labib, Antoine Mikolajczak, Teddy Riner).
