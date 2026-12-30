@@ -21,6 +21,22 @@ Les décisions durables sont aussi consignées dans [decisions.md](decisions.md)
 | — | Hébergement préprod (`preprod`) / prod (`main`) | ✅ en ligne (26/10) — projet Vercel `votona-observatoire` ; production indexable depuis le 28/10 |
 | — | Liens Votona → Observatoire | ⏳ actifs sur `draft` (test, 26/10) ; `main` sur demande du porteur |
 
+## 2026-12-30 — Correctif du connecteur Data Commons (lecture au fil de l'eau)
+
+- Constat (routine du jour) : le flux Data Commons est passé d'environ 200 Mo à 2,78 Go
+  (3,8 millions d'éléments, surtout des domaines de spam). `datacommons_feed` le chargeait en
+  entier (`response.json()`), ce qui épuisait les 16 Go de la routine et faisait tuer run_daily.
+- Correctif : `iter_feed_elements` lit le flux pendant le téléchargement, élément par élément
+  (décodage UTF-8 incrémental, `json.JSONDecoder.raw_decode`) ; seul l'élément en cours reste en
+  mémoire. Un flux tronqué ou mal formé lève une erreur au lieu d'être accepté en partie. Aucune
+  nouvelle dépendance. Même résultat qu'avant, même filtrage par sources.csv.
+- Mesure sur le vrai flux (mémoire plafonnée à 2,5 Go) : 36 s, 41 Mo de mémoire au maximum ;
+  4 vérifications retenues depuis le 01/12 (Les Décodeurs, sans date), comme la lecture faite
+  à la main par la routine.
+- Tests : 4 nouveaux (mêmes résultats quel que soit le découpage, accents coupés entre deux
+  morceaux, flux tronqué refusé, lecture d'un fichier local par morceaux) ; 100 passent.
+- Mis sur `preprod` ; `main` à la demande du porteur.
+
 ## 2026-12-30 — Routine quotidienne
 
 - Candidats : synchronisation depuis https://votona.fr/ (pas de clone Votona) : 0 ajouté, 0 modifié, 0 nouvel absent ; Jordan Bardella reste au statut « retiré de la liste Votona » (depuis le 21/12) ; 3 à confirmer (Selma Labib, Antoine Mikolajczak, Teddy Riner).
